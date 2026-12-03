@@ -1,12 +1,13 @@
 /* manupinto.design — LAB: vetro liquido e scroll */
 :root{
-  --ink:#0E0E10; --yellow:#FFD60A; --paper:#F5F4F0; --white:#FFFFFF; --gray:#9A9AA2;
+  --ink:#0E0E10; --yellow:#FFE100; --paper:#F5F4F0; --white:#FFFFFF; --gray:#9A9AA2;
   --line:rgba(255,255,255,.14); --radius:22px; --gut:clamp(16px,4vw,56px);
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--ink);color:var(--white);font-family:Poppins,system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+@supports (overflow:clip){body{overflow-x:clip}}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 var(--gut)}
@@ -23,7 +24,7 @@ a{color:inherit}
   animation:grain 1.2s steps(4) infinite}
 @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-2%)}}
 .no-gl #gl{display:none}
-.no-gl body,body.no-gl{background:radial-gradient(60% 50% at 70% 30%,rgba(255,214,10,.16),transparent 70%),var(--ink)}
+.no-gl body,body.no-gl{background:radial-gradient(60% 50% at 70% 30%,rgba(255,225,0,.16),transparent 70%),var(--ink)}
 main,footer{position:relative;z-index:2}
 main{overflow-x:clip}
 
@@ -39,7 +40,7 @@ main{overflow-x:clip}
 
 /* ---------- Bottoni ---------- */
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--ink);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s;white-space:nowrap}
-.btn:hover{box-shadow:0 0 0 6px rgba(255,214,10,.22)}
+.btn:hover{box-shadow:0 0 0 6px rgba(255,225,0,.22)}
 .btn.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--yellow)}
 .btn-big{font-size:20px;padding:20px 34px}
@@ -128,7 +129,7 @@ main{overflow-x:clip}
 .cmp-bad li::before{content:"✕ ";color:#B3261E}
 .cmp-bad .cmp-tag{left:22px;color:#77777C}
 .cmp-good{background:var(--ink);color:#fff;clip-path:inset(0 0 0 var(--x));
-  background-image:radial-gradient(70% 90% at 90% 10%,rgba(255,214,10,.22),transparent 60%)}
+  background-image:radial-gradient(70% 90% at 90% 10%,rgba(255,225,0,.22),transparent 60%)}
 .cmp-good .fake-h{font-family:"Archivo Black",sans-serif;text-transform:uppercase}
 .cmp-good .fake-h em{font-style:normal;color:var(--yellow)}
 .cmp-good .fake-btn{background:var(--yellow);color:var(--ink);font-weight:700;padding:8px 16px;border-radius:999px}
@@ -173,7 +174,7 @@ main{overflow-x:clip}
 .path-line{position:absolute;left:22px;top:0;bottom:0;width:2px;background:var(--line)}
 .path-line i{position:absolute;inset:0;background:var(--yellow);transform-origin:top;transform:scaleY(var(--pp,0))}
 .bead{position:absolute;left:50%;top:calc(var(--pp,0) * 100%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(255,214,10,.35) 40%,rgba(255,214,10,.08) 70%)}
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(255,225,0,.35) 40%,rgba(255,225,0,.08) 70%)}
 .step{opacity:.3;transition:opacity .4s,transform .4s;transform:translateX(-10px)}
 .step.on{opacity:1;transform:none}
 .step span{font:600 13px ui-monospace,monospace;color:var(--yellow)}
@@ -354,7 +355,7 @@ footer a:hover{color:var(--yellow)}
 .calm-m{display:none}
 html.calm{scroll-behavior:auto}
 html.calm #gl,html.calm .grain,html.calm .hint{display:none}
-html.calm body{background:radial-gradient(60% 40% at 75% 10%,rgba(255,214,10,.10),transparent 70%),var(--ink)}
+html.calm body{background:radial-gradient(60% 40% at 75% 10%,rgba(255,225,0,.10),transparent 70%),var(--ink)}
 html.calm .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1A1A1E}
 html.calm .a11y-panel{background:#1A1A1E}
 html.calm .hero{height:auto}
@@ -405,3 +406,88 @@ html.calm .hero-copy{position:relative;bottom:auto;width:100%}
   .hero-cta .ghost{display:none}
   html.calm .hero-sticky{padding-bottom:84px}
 }
+
+/* iPhone/Safari: le sezioni "ferme" durante lo scroll e il vetro liquido stanno su un livello proprio,
+   così non tremano di 1-2 pixel mentre si scorre col dito */
+.hero-sticky,.compare-sticky,.hz-sticky,#gl{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+html.calm .hero-sticky,html.calm .compare-sticky,html.calm .hz-sticky{-webkit-transform:none;transform:none}
+
+/* Telefono: niente sfocatura dietro le card (pesantissima sopra il vetro liquido che si muove):
+   stesso look con un fondo semitrasparente pieno */
+#gl{transition:opacity .5s}
+#gl.gl-off{opacity:0}
+@media (pointer:coarse){
+  .glass{-webkit-backdrop-filter:none;backdrop-filter:none;
+    background:linear-gradient(140deg,rgba(52,52,58,.92),rgba(30,30,34,.9) 45%,rgba(40,40,46,.92))}
+  .nav-pill.glass,.a11y-btn.glass{background:rgba(30,30,34,.85)}
+  footer{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0E0E10}
+}
+
+/* =====================================================================
+   TELEFONO (modalità "flow"): animazioni attive, ma niente agganciato allo schermo.
+   Safari su iPhone fa tremare sezioni sticky e canvas fissi: qui tutto scorre in modo nativo.
+   ===================================================================== */
+html.mflow #gl{position:absolute;top:var(--glt,0px);-webkit-transform:none;transform:none}
+html.mflow .grain,html.mflow .hint,html.mflow .bead{display:none}
+html.mflow .hero{height:auto}
+html.mflow .hero-sticky,html.mflow .compare-sticky{position:relative;-webkit-transform:none;transform:none}
+html.mflow .split .w{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 70ms + 200ms)}
+html.mflow .hero-side{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:.75s}
+html.mflow .compare-sec{height:auto}
+html.mflow .compare-sticky{min-height:0;padding:80px 0 40px}
+html.mflow .svc-row{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s ease}
+html.mflow .contact{min-height:115vh}
+/* in flow le righe dei servizi salgono dal basso (niente spostamenti laterali che allargano la pagina) */
+html.mflow .svc-row{transform:translateY(calc((1 - var(--p,1)) * 44px))}
+@media (max-width:700px){footer{padding-bottom:84px}}
+
+/* Sfondo di parole su tutta la pagina (solo telefono con animazioni): scorre con la pagina */
+.bgw{display:none}
+html.mflow body{position:relative;background:radial-gradient(70% 30% at 80% 4%,rgba(255,225,0,.08),transparent 70%),var(--ink)}
+html.mflow .bgw{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.045;background-repeat:repeat;background-position:0 0}
+/* Lavori da telefono: sezione agganciata con scorrimento orizzontale guidato dallo scroll.
+   Dove supportato lo anima direttamente il browser (più fluido su iPhone) */
+@supports (animation-timeline: view()){
+  /* la sezione si "ferma" con un'animazione legata allo scroll (calcolata da Safari, senza sticky) */
+  html.mflow .hz{view-timeline:--hzs block}
+  html.mflow .hz-sticky{height:100vh;height:100svh;overflow:hidden;overflow:clip;padding:70px 0 0;
+    animation:hz-pin linear both;animation-timeline:--hzs;animation-range:contain 0% contain 100%}
+  @keyframes hz-pin{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(var(--hzh,0) * 1px - 100svh),0)}}
+  html.mflow .hz-track > *{animation:hz-move linear both;animation-timeline:--hzs;animation-range:contain 0% contain 100%}
+  /* a tappe: ogni card si ferma per farsi leggere, poi scivola alla successiva */
+  @keyframes hz-move{
+    0%,14%{transform:translate3d(calc(var(--s0,0) * -1px),0,0);animation-timing-function:ease-in-out}
+    28%,44%{transform:translate3d(calc(var(--s1,0) * -1px),0,0);animation-timing-function:ease-in-out}
+    58%,74%{transform:translate3d(calc(var(--s2,0) * -1px),0,0);animation-timing-function:ease-in-out}
+    88%,100%{transform:translate3d(calc(var(--s3,0) * -1px),0,0)}
+  }
+}
+
+/* Telefono: la sezione dei lavori NON si aggancia (Safari iPhone fa tremare le sezioni agganciate):
+   scorre con la pagina e le card si muovono in orizzontale mentre la attraversi */
+html.mflow .hz-sticky{position:relative;-webkit-transform:none;transform:none}
+@supports not (animation-timeline: view()){html.mflow .hz-sticky{height:auto;overflow:hidden;padding:100px 0 60px}}
+
+/* =====================================================================
+   HERO DA TELEFONO: si "ferma" (animazione legata allo scroll, niente sticky):
+   m. grande → si scioglie in gocce → compaiono titolo e testo
+   ===================================================================== */
+@supports (animation-timeline: view()){
+  html.mflow.sda .hero{view-timeline:--hero block}
+  html.mflow.sda .hero-sticky{height:100vh;height:100svh;overflow:hidden;
+    animation:hero-pin linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+  @keyframes hero-pin{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(var(--heroh,0) * 1px - 100svh),0)}}
+  html.mflow.sda .hero-sticky > #gl{position:absolute;top:0;left:0}
+  html.mflow.sda #h1 .w{transition:none;animation:hero-in linear both;animation-timeline:--hero;
+    animation-range:contain calc(34% + var(--i,0) * 2.5%) contain calc(46% + var(--i,0) * 2.5%)}
+  html.mflow.sda .hero-side{transition:none;animation:hero-in linear both;animation-timeline:--hero;animation-range:contain 58% contain 72%}
+  @keyframes hero-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  /* invito a scorrere, in basso al centro: sparisce appena si inizia */
+  html.mflow.sda .hint{display:flex;left:0;right:0;top:auto;bottom:max(96px,13vh);justify-content:center;font-size:14px;
+    animation:hint-out linear both;animation-timeline:--hero;animation-range:contain 0% contain 6%}
+  @keyframes hint-out{to{opacity:0}}
+  html.mflow.sda .contact{min-height:130vh}
+}
+
+/* Telefono: dopo le FAQ uno spazio dove le gocce si ricompongono nella m., poi la call to action */
+html.mflow .contact,html.mflow.sda .contact,html.mflow .case .contact{min-height:0;display:block;padding:68vh 0 12vh}

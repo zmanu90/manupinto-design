@@ -19,6 +19,13 @@ let reduce = prefs.calm === true;
 document.documentElement.classList.toggle('calm', reduce);
 document.documentElement.classList.toggle('big', !!prefs.big);
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+// Telefono/tablet: animazioni attive ma SENZA elementi agganciati allo schermo (sticky/fixed),
+// che su Safari iPhone tremano durante lo scroll. Tutto scorre in modo nativo e le animazioni seguono lo scroll.
+let flowOn = !finePointer && !reduce;
+document.documentElement.classList.toggle('mflow', flowOn);
+const sdaOK = !!(window.CSS && CSS.supports('animation-timeline: view()'));
+document.documentElement.classList.toggle('sda', sdaOK);
+const heroPinned = () => flowOn && sdaOK && !!hero;
 
 // Chromium: abilita la rifrazione SVG sul vetro dei pannelli (altrove resta il vetro sfocato)
 if (navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chrom/.test(b.brand))) document.documentElement.classList.add('chromium');
@@ -40,16 +47,48 @@ function splitWords(el){
   return [...el.querySelectorAll('.w')];
 }
 const heroWords = $('#hero') ? splitWords($('#h1')) : [];
+heroWords.forEach((w, i) => w.style.setProperty('--i', i));
 // pagine caso studio: il titolo emerge parola per parola appena si apre la pagina
 $$('.cs-title').forEach(el => splitWords(el).forEach((w, i) => { w.style.setProperty('--i', i); requestAnimationFrame(() => requestAnimationFrame(() => w.style.setProperty('--r', 1))); }));
 const litBlocks = $$('.lit').map(el => ({ el, words: splitWords(el) }));
+
+
+/* ---------- Scritture minime: uno stile si aggiorna solo se cambia davvero ---------- */
+const setV = (el, k, v) => {
+  if (typeof v === 'number') v = Math.round(v * 1000) / 1000;
+  const m = el.__v || (el.__v = {});
+  if (m[k] !== v){ m[k] = v; el.style.setProperty(k, v); }
+};
+
+/* ---------- Le 4 righe di parole giganti dello sfondo ---------- */
+function typeCanvas(){
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 1024;
+  const x = c.getContext('2d');
+  const words = (document.body.dataset.words || 'WEB DESIGN|BRAND IDENTITY|UX / UI|SOCIAL & CONTENUTI').split('|');
+  words.forEach((t, i) => {
+    x.font = '178px "Archivo Black", Arial Black, sans-serif';
+    const unit = t + '  ✦  ', w = x.measureText(unit).width;
+    const n = Math.max(1, Math.round(2048 / w)), sx = 2048 / (n * w);
+    x.save(); x.translate(0, i * 256 + 196); x.scale(sx, 1); x.fillStyle = '#fff';
+    for (let k = 0; k < n; k++) x.fillText(unit, k * w, 0);
+    x.restore();
+  });
+  return c;
+}
+// Telefono: lo sfondo di parole è un livello della pagina che scorre con essa (niente canvas fisso che trema)
+const bgw = document.createElement('div');
+bgw.className = 'bgw'; bgw.setAttribute('aria-hidden', 'true');
+document.body.prepend(bgw);
+function paintBgw(){ try { bgw.style.backgroundImage = `url(${typeCanvas().toDataURL('image/png')})`; } catch (e){} }
+paintBgw();
+(document.fonts ? document.fonts.load('178px "Archivo Black"') : Promise.resolve()).then(paintBgw).catch(() => {});
 
 /* ---------- Stato condiviso ---------- */
 let vw = innerWidth, vh = innerHeight, sy = scrollY, vel = 0, lastSy = sy;
 const mouse = { x: vw / 2, y: vh * .4, sx: vw / 2, sy: vh * .4, on: 0, son: 0 };
 const hero = $('#hero'), contact = $('#contatti'), ctaTitle = $('#cta-t');
 const rectTop = el => el.getBoundingClientRect().top + scrollY;
-let heroTop = 0, heroH = 1, contactTop = 0;
+let heroTop = 0, heroH = 1, contactTop = 0, ctaDocTop = 1e9, docEnd = 1e9, heroFlowH = 1;
 // Altezza di riferimento STABILE: il canvas è alto 100vh (su telefono = schermo con barre nascoste),
 // così quando la barra dell'indirizzo compare/scompare durante lo scroll niente salta o vibra
 const glEl = $('#gl');
@@ -59,10 +98,21 @@ const heroCopy = $('.hero-copy'), heroEyebrow = $('.hero-eyebrow');
 let band = null;
 function measure(){
   vw = innerWidth; vh = stableVh();
-  band = (hero && heroCopy && vw < 700) ? { top: heroEyebrow.offsetTop + heroEyebrow.offsetHeight + 14, bot: heroCopy.offsetTop - 16 } : null;
+  // prima la hero (da telefono si allunga per "fermarsi"): tutte le altre posizioni dipendono da lei
+  if (hero){
+    hero.style.height = heroPinned() ? Math.round(vh * 2.4) + 'px' : '';
+    hero.style.setProperty('--heroh', hero.offsetHeight);
+  }
+  hz && hz.measure();   // anche la sezione dei lavori cambia altezza: va misurata prima delle posizioni
+
+  band = (hero && heroCopy && (vw < 700 || flowOn)) ? { top: heroEyebrow.offsetTop + heroEyebrow.offsetHeight + 14, bot: heroCopy.offsetTop - 16 } : null;
   if (hero){ heroTop = rectTop(hero); heroH = hero.offsetHeight - vh; }
   contactTop = contact ? rectTop(contact) : 1e9;
-  hz && hz.measure();
+  ctaDocTop = ctaTitle ? rectTop(ctaTitle) : 1e9;
+  const ft = $('footer');
+  docEnd = ft ? rectTop(ft) + ft.offsetHeight : document.documentElement.scrollHeight;
+  heroFlowH = hero ? hero.offsetHeight : 1;
+  bgw.style.backgroundSize = `${Math.round(vh * 2)}px ${Math.round(vh)}px`;
 }
 
 /* ---------- Puntatore: la goccia-cursore si fonde con il vetro ---------- */
@@ -76,7 +126,7 @@ document.addEventListener('pointerleave', () => mouse.on = 0);
    ===================================================================== */
 function makeScene(){
   const canvas = $('#gl');
-  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!gl){ document.documentElement.classList.add('no-gl'); return null; }
 
   const VS = `#version 300 es
@@ -87,6 +137,7 @@ function makeScene(){
   uniform vec2 uRes; uniform float uTime, uMorph, uLiquid, uDpr, uScale;
   uniform vec2 uMPos, uLight; uniform vec4 uRow; uniform vec3 uD[5];
   uniform sampler2D uType;
+  uniform float uClear, uYOff;
   out vec4 o;
 
   float sdBox(vec2 p, vec2 b){ vec2 d = abs(p) - b; return length(max(d, 0.)) + min(max(d.x, d.y), 0.); }
@@ -129,12 +180,13 @@ function makeScene(){
   // sfondo: 4 righe di parole giganti che scorrono. Fuori dal vetro quasi invisibili, dentro si accendono
   vec3 bg(vec2 p, float inside){
     float rowH = uRes.y / 4.;
-    float i = clamp(floor(p.y / rowH), 0., 3.);
-    float v = clamp(p.y / rowH - i, 0., 1.);
+    float py = mod(p.y + uYOff, uRes.y);
+    float i = clamp(floor(py / rowH), 0., 3.);
+    float v = clamp(py / rowH - i, 0., 1.);
     float off = i < 1. ? uRow.x : i < 2. ? uRow.y : i < 3. ? uRow.z : uRow.w;
     float a = texture(uType, vec2(p.x / (rowH * 8.) + off, (i + v) / 4.)).a;
     float g = exp(-length(p - uLight) / (.5 * uRes.y));
-    vec3 ink = vec3(.055, .055, .063), yel = vec3(1., .84, .04);
+    vec3 ink = vec3(.055, .055, .063), yel = vec3(1., .885, 0.);
     vec3 outC = ink + yel * g * .06 + a * .04;
     vec3 word = mod(i, 2.) < 1. ? vec3(1.) : yel;
     vec3 inC = mix(vec3(.09, .09, .11) + yel * g * .25, word, a);
@@ -155,7 +207,7 @@ function makeScene(){
     g.r = bg(p + off * .92, 1.).r;
     g.g = bg(p + off * 1.06, 1.).g;
     g.b = bg(p + off * 1.22, 1.).b;                     // aberrazione cromatica
-    vec3 tint = mix(vec3(.93, .96, 1.), vec3(1., .82, .05), f.y);
+    vec3 tint = mix(vec3(.93, .96, 1.), vec3(1., .87, 0.), f.y);
     g = mix(g * tint, tint * .9 + g * .2, f.y * .55);   // il vetro giallo è più pieno
     vec2 L = normalize(uLight - p + 1e-3);
     float spec = pow(max(dot(n, L), 0.), 8.) * edge;
@@ -163,7 +215,11 @@ function makeScene(){
     g += vec3(spec * 1.1 + rim);
     vec3 outside = bg(p, 0.) * (1. - .5 * exp(-max(d, 0.) / (bevel * .9)));   // ombra morbida
     float a = smoothstep(e, -e, d);
-    o = vec4(mix(outside, g, a), 1.);
+    if (uClear > .5){
+      // telefono: fuori dal vetro si vede lo sfondo della pagina (stesse parole), resta solo l'ombra morbida
+      float sh = .5 * exp(-max(d, 0.) / (bevel * .9));
+      o = vec4(g * a, a + (1. - a) * sh);
+    } else o = vec4(mix(outside, g, a), 1.);
   }`;
 
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
@@ -175,22 +231,12 @@ function makeScene(){
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['uRes','uTime','uMorph','uLiquid','uDpr','uScale','uMPos','uLight','uRow','uD','uType'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+  const U = {}; ['uRes','uTime','uMorph','uLiquid','uDpr','uScale','uMPos','uLight','uRow','uD','uType','uClear','uYOff'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
 
   // texture delle parole: 4 righe ripetibili all'infinito in orizzontale
   const tex = gl.createTexture();
   function makeType(){
-    const c = document.createElement('canvas'); c.width = 2048; c.height = 1024;
-    const x = c.getContext('2d');
-    const words = (document.body.dataset.words || 'WEB DESIGN|BRAND IDENTITY|UX / UI|SOCIAL & CONTENUTI').split('|');
-    words.forEach((t, i) => {
-      x.font = '178px "Archivo Black", Arial Black, sans-serif';
-      const unit = t + '  ✦  ', w = x.measureText(unit).width;
-      const n = Math.max(1, Math.round(2048 / w)), sx = 2048 / (n * w);
-      x.save(); x.translate(0, i * 256 + 196); x.scale(sx, 1); x.fillStyle = '#fff';
-      for (let k = 0; k < n; k++) x.fillText(unit, k * w, 0);
-      x.restore();
-    });
+    const c = typeCanvas();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
@@ -204,7 +250,7 @@ function makeScene(){
 
   let dpr = 1;
   function resize(){
-    dpr = Math.min(devicePixelRatio || 1, 1.25);
+    dpr = Math.min(devicePixelRatio || 1, finePointer ? 1.25 : 1);   // su telefono più leggero: lo scroll resta fluido
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
@@ -216,7 +262,63 @@ function makeScene(){
   const drops = new Float32Array(15);
   const st = { morph: 0, mx: 0, my: 0, sc: 1, cur: 0 };
 
+  function drawFlow(t){
+    const H = vh, S = Math.min(vw, H);
+    let mW, mX = vw / 2, mY, morphT, out;
+    if (flowZone === 'hero' && heroPinned()){
+      // m. grande al centro; scorrendo si scioglie in gocce (poi compaiono i testi, via CSS)
+      const hp = clamp(sy / Math.max(1, heroFlowH - vh));
+      mW = Math.min(vw * .88, H * .5 * 248 / 157);
+      mY = H * .44;
+      morphT = smooth(.04, .34, hp); out = smooth(.1, .62, hp);
+    } else if (flowZone === 'hero'){
+      // la m. sta sopra il titolo; scorrendo via dalla hero si scioglie in gocce
+      const p = clamp(sy / Math.max(1, heroFlowH * .7));
+      const avail = band ? Math.max(40, band.bot - band.top) : H * .3;
+      mW = Math.min(vw * .74, H * .48 * 248 / 157, avail * .92 * 248 / 157);
+      mY = band ? band.top + avail / 2 : H * .3;
+      morphT = smooth(.1, .55, p); out = smooth(.25, 1, p);
+    } else {
+      // dopo le FAQ: le gocce si riuniscono nella m. in uno spazio tutto suo, prima della call to action
+      const cTop = contact.getBoundingClientRect().top;             // inizio della sezione contatti (sullo schermo)
+      const stageY = H * .34;                                       // centro dello spazio della m. (nel canvas)
+      mW = Math.min(vw * .62, H * .36 * 248 / 157);
+      mY = cTop + sy - glTop + stageY;
+      const ep = clamp((vh - (cTop + stageY)) / (vh * .5));
+      morphT = 1 - smooth(.1, .95, ep); out = 1 - smooth(.05, .9, ep);
+    }
+    st.morph = lerp(st.morph, morphT, .12);
+    const scale = mW / 248;
+    for (let i = 0; i < 4; i++){
+      const src = [mX + (SRC[i][0] - 599) * scale, mY + (SRC[i][1] - 223.5) * scale];
+      const float = Math.sin(t * .0006 + i * 1.7) * .02;
+      const pg = [PAGE[i][0] * vw, (PAGE[i][1] + float) * H];
+      drops[i * 3] = lerp(src[0], pg[0], out) * dpr;
+      drops[i * 3 + 1] = lerp(src[1], pg[1], out) * dpr;
+      drops[i * 3 + 2] = PAGE[i][2] * S * st.morph * lerp(.55, 1, out) * dpr;
+    }
+    drops[12] = drops[13] = drops[14] = 0;
+    const ts = t * .001;
+    gl.uniform1f(U.uClear, 1);
+    const docTop = canvas.getBoundingClientRect().top + sy;
+    gl.uniform1f(U.uYOff, (((docTop % Math.round(vh)) + Math.round(vh)) % Math.round(vh)) * canvas.height / Math.round(vh));
+    gl.uniform2f(U.uRes, canvas.width, canvas.height);
+    gl.uniform1f(U.uTime, ts);
+    gl.uniform1f(U.uMorph, st.morph);
+    gl.uniform1f(U.uLiquid, .6 + st.morph * .8);
+    gl.uniform1f(U.uDpr, dpr);
+    gl.uniform1f(U.uScale, scale * dpr);
+    gl.uniform2f(U.uMPos, mX * dpr, mY * dpr);
+    gl.uniform2f(U.uLight, vw * .75 * dpr, H * .15 * dpr);
+    gl.uniform4f(U.uRow, 0, 0, 0, 0);
+    gl.uniform3fv(U.uD, drops);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
   function draw(t){
+    if (flowOn) return drawFlow(t);
     const S = Math.min(vw, vh);
     const hp = hero ? clamp((sy - heroTop) / heroH) : 1;        // avanzamento della hero (nei casi studio: già sciolta)
     const ep = clamp((sy + vh - contactTop) / (vh * 1.1));       // arrivo ai contatti
@@ -257,6 +359,7 @@ function makeScene(){
     drops[12] = mouse.sx * dpr; drops[13] = mouse.sy * dpr; drops[14] = (finePointer ? .032 : .05) * S * st.cur * dpr;
 
     const ts = reduce ? 0 : t * .001;
+    gl.uniform1f(U.uClear, 0); gl.uniform1f(U.uYOff, 0);
     const k = sy / (vh * 6);
     gl.uniform2f(U.uRes, canvas.width, canvas.height);
     gl.uniform1f(U.uTime, ts);
@@ -285,12 +388,14 @@ function ensureScene(){
 
 // Hero: parole che emergono dalla sfocatura, poi sottotitolo e bottoni
 const heroSide = $('.hero-side'), hint = $('#hint');
+if (hint && !finePointer) hint.innerHTML = '<span class="hint-dot"></span>Scorri: la <b>m.</b> si scioglie';
 function heroUpdate(){
   if (!hero) return;
+  if (flowOn){ heroWords.forEach(w => setV(w, '--r', 1)); setV(heroSide, '--s', 1); return; }
   const hp = clamp((sy - heroTop) / heroH);
-  heroWords.forEach((w, i) => w.style.setProperty('--r', reduce ? 1 : clamp((hp - .06 - i * .035) / .12)));
-  heroSide.style.setProperty('--s', reduce ? 1 : clamp((hp - .36) / .12));
-  hint.style.setProperty('--h', clamp(hp / .05));
+  heroWords.forEach((w, i) => setV(w, '--r', reduce ? 1 : clamp((hp - .06 - i * .035) / .12)));
+  setV(heroSide, '--s', reduce ? 1 : clamp((hp - .36) / .12));
+  setV(hint, '--h', clamp(hp / .05));
 }
 
 // Titoli che si accendono parola per parola
@@ -298,7 +403,7 @@ function litUpdate(){
   litBlocks.forEach(({ el, words }) => {
     const r = el.getBoundingClientRect();
     const p = clamp((vh * .88 - r.top) / (vh * .55));
-    words.forEach((w, i) => w.style.setProperty('--a', reduce ? 1 : clamp(p * words.length - i)));
+    words.forEach((w, i) => setV(w, '--a', reduce ? 1 : clamp(p * words.length - i)));
   });
 }
 
@@ -307,10 +412,10 @@ const cmp = (() => {
   const sec = $('#confronto'), box = $('#compare'), handle = $('#handle');
   if (!sec) return null;
   let manual = null, manualAt = 0;
-  const set = x => box.style.setProperty('--x', (x * 100).toFixed(2) + '%');
+  const set = x => setV(box, '--x', (x * 100).toFixed(2) + '%');
   function update(){
-    const r = sec.getBoundingClientRect();
-    const p = clamp(-r.top / (sec.offsetHeight - vh));
+    const r = flowOn ? box.getBoundingClientRect() : sec.getBoundingClientRect();
+    const p = flowOn ? clamp((vh * .95 - r.top) / (vh * .95)) : clamp(-r.top / (sec.offsetHeight - vh));
     const auto = reduce ? .5 : lerp(.88, .12, smooth(.1, .85, p));
     if (manual !== null && Math.abs(scrollY - manualAt) > vh * .25) manual = null;   // riprende lo scroll
     set(manual ?? auto);
@@ -333,28 +438,42 @@ const rows = $$('.svc-row');
 function svcUpdate(){
   rows.forEach(row => {
     const r = row.getBoundingClientRect();
-    const p = reduce ? 1 : smooth(0, 1, (vh - r.top) / (vh * .6));
-    row.style.setProperty('--dx', ((1 - p) * vw * .22 * row.dataset.dir).toFixed(1));
-    row.style.setProperty('--p', p.toFixed(3));
+    const p = reduce ? 1 : flowOn ? (r.top < vh * .92 ? 1 : 0) : smooth(0, 1, (vh - r.top) / (vh * .6));
+    setV(row, '--dx', ((1 - p) * vw * .22 * row.dataset.dir).toFixed(1));
+    setV(row, '--p', p.toFixed(3));
   });
 }
 
 // Lavori: lo scroll verticale fa scorrere le card in orizzontale (si inclinano con la velocità)
+const cssHz = sdaOK;
 const hz = (() => {
   const sec = $('#lavori.hz'), track = $('#track'), cards = $$('.work');
   if (!sec) return null;
-  let dist = 0;
+  let dist = 0, stops = [0, 0, 0, 0];
+  // percorso a tappe: fermo, scivola, fermo… (stessi punti dell'animazione CSS)
+  const STOPS = [[0, 0], [.16, 0], [.30, 1], [.44, 1], [.58, 2], [.72, 2], [.86, 3], [1, 3]];
+  const stepped = q => { for (let i = 1; i < STOPS.length; i++){ const [a, ia] = STOPS[i - 1], [b, ib] = STOPS[i]; if (q <= b){ const k = smooth(0, 1, (q - a) / (b - a || 1)); return lerp(stops[ia], stops[ib], k); } } return stops[3]; };
   function measure(){
     dist = Math.max(0, track.scrollWidth - innerWidth);
-    sec.style.height = reduce ? '' : (vh + dist) + 'px';
+    // telefono: se Safari supporta le animazioni guidate dallo scroll, la sezione si "ferma" grazie a loro
+    // (niente sticky, che su iPhone trema) e ogni card ha la sua tappa; altrimenti scorre senza fermarsi
+    sec.style.height = reduce ? '' : flowOn ? (cssHz ? Math.round(vh + dist * 1.8) + 'px' : '') : (vh + dist) + 'px';
+    sec.style.setProperty('--hzh', sec.offsetHeight);
+    track.style.setProperty('--hzd', dist.toFixed(0));
+    // telefono: tappe in cui ogni card si ferma (allineata a sinistra) prima di passare alla successiva
+    const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : dist;
+    stops = [0, 1, 2, 3].map(i => Math.min(i * step, dist));
+    stops.forEach((v, i) => track.style.setProperty('--s' + i, v.toFixed(0)));
   }
   function update(){
     const r = sec.getBoundingClientRect();
-    const p = clamp(-r.top / Math.max(1, sec.offsetHeight - vh));
-    if (reduce){ track.style.transform = ''; return; }
-    track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+    // telefono: le card scorrono mentre la sezione attraversa lo schermo (senza agganciarla)
+    const tr = flowOn ? track.getBoundingClientRect() : r;
+    const p = flowOn ? clamp(((vh - tr.top) / (vh + tr.height) - .14) / .72) : clamp(-r.top / Math.max(1, sec.offsetHeight - vh));
+    if (reduce || (flowOn && cssHz)){ track.style.transform = ''; if (track.__v) track.__v.transform = ''; return; }
+    setV(track, 'transform', `translate3d(${(-(flowOn ? stepped(p) : p * dist)).toFixed(1)}px,0,0)`);
     const sk = (reduce || !finePointer) ? 0 : clamp(-vel * .08, -7, 7);
-    cards.forEach(c => c.style.setProperty('--sk', sk.toFixed(2)));
+    cards.forEach(c => setV(c, '--sk', sk.toFixed(2)));
   }
   return { measure, update };
 })();
@@ -365,7 +484,7 @@ function pathUpdate(){
   if (!path) return;
   const r = path.getBoundingClientRect();
   const p = clamp((vh * .6 - r.top) / r.height);
-  path.style.setProperty('--pp', p.toFixed(4));
+  setV(path, '--pp', p.toFixed(4));
   steps.forEach((s, i) => s.classList.toggle('on', reduce || p >= (i + .15) / steps.length - .05));
 }
 
@@ -419,7 +538,7 @@ function flowUpdate(){
   if (!flow) return;
   const r = flow.getBoundingClientRect();
   const p = reduce ? 1 : clamp((vh * .85 - r.top) / (vh * .55));
-  flow.style.setProperty('--fp', p.toFixed(4));
+  setV(flow, '--fp', p.toFixed(4));
   flowSteps.forEach((li, i) => li.classList.toggle('on', p >= (i + .5) / flowSteps.length));
 }
 
@@ -429,7 +548,7 @@ function parallaxUpdate(){
   plx.forEach(el => {
     const r = el.parentElement.getBoundingClientRect();
     const c = (r.top + r.height / 2 - vh / 2) / vh;
-    el.style.setProperty('--py', reduce ? 0 : (c * el.dataset.plx).toFixed(1));
+    setV(el, '--py', (reduce || flowOn) ? 0 : (c * el.dataset.plx).toFixed(1));
   });
 }
 
@@ -446,8 +565,8 @@ function lensUpdate(){
   const stack = portrait.querySelector('.lens-stack');
   let { x, y } = lens;
   if (!lens.on){ const r = portrait.getBoundingClientRect(); const p = clamp((vh - r.top) / (vh + r.height)); x = .5 + Math.sin(p * 6.3) * .22; y = .2 + p * .6; }
-  stack.style.setProperty('--lx', (x * 100).toFixed(2) + '%');
-  stack.style.setProperty('--ly', (y * 100).toFixed(2) + '%');
+  setV(stack, '--lx', (x * 100).toFixed(2) + '%');
+  setV(stack, '--ly', (y * 100).toFixed(2) + '%');
 }
 
 /* ---------- Pallino accessibilità: animazioni on/off, testo più grande ---------- */
@@ -476,6 +595,8 @@ function lensUpdate(){
   motion.addEventListener('change', () => {
     reduce = !motion.checked; prefs.calm = reduce; store.set(prefs);
     document.documentElement.classList.toggle('calm', reduce);
+    flowOn = !finePointer && !reduce;
+    document.documentElement.classList.toggle('mflow', flowOn);
     onResize();
   });
   text.addEventListener('change', () => {
@@ -486,6 +607,8 @@ function lensUpdate(){
 })();
 
 /* ---------- Ciclo unico ---------- */
+let glLive = true, glTop = 0, flowZone = null;
+const heroSticky = $('.hero-sticky');
 function frame(t){
   sy = scrollY;
   const dy = sy - lastSy; lastSy = sy;
@@ -493,7 +616,27 @@ function frame(t){
   mouse.sx = lerp(mouse.sx, mouse.x, .14); mouse.sy = lerp(mouse.sy, mouse.y, .14);
   mouse.son = mouse.on;
   heroUpdate(); litUpdate(); cmp && cmp.update(); svcUpdate(); hz && hz.update(); pathUpdate(); flowUpdate(); parallaxUpdate(); lensUpdate(); navUpdate(dy);
-  if (!reduce && ensureScene()) scene.draw(t);
+  if (!reduce && ensureScene()){
+    // da telefono il vetro liquido lavora solo nella hero e ai contatti: in mezzo si ferma e lo scroll resta leggero
+    let live = true;
+    if (flowOn){
+      const cDoc = contact ? contact.getBoundingClientRect().top + sy : 1e9;
+      flowZone = (hero && sy < heroFlowH) ? 'hero' : (contact && sy + vh > cDoc - vh * .15) ? 'contact' : null;
+      let top = 0;
+      if (flowZone === 'contact'){
+        const ft = $('footer'), end = ft ? ft.getBoundingClientRect().bottom + sy : document.documentElement.scrollHeight;
+        top = Math.round(Math.max(0, Math.min(cDoc, end - vh)));
+      }
+      if (top !== glTop){ glTop = top; glEl.style.setProperty('--glt', top + 'px'); }
+      const home = (flowZone === 'hero' && heroPinned()) ? heroSticky : document.body;
+      if (glEl.parentElement !== home){ if (home === document.body) bgw.after(glEl); else home.prepend(glEl); }
+      live = !!flowZone;
+    } else if (!finePointer){
+      live = (hero && sy < heroTop + heroH + vh * .9) || (sy + vh > contactTop - vh * .3);
+    }
+    if (live !== glLive){ glLive = live; glEl.classList.toggle('gl-off', !live); }
+    if (live) scene.draw(t);
+  }
   requestAnimationFrame(frame);
 }
 function onResize(){ measure(); if (scene) scene.resize(); }
@@ -503,5 +646,8 @@ addEventListener('resize', () => {
   lastW = innerWidth; onResize();
 });
 addEventListener('load', onResize);
+// se l'altezza della pagina cambia (font caricati, FAQ aperte…) le posizioni si rimisurano da sole
+if (window.ResizeObserver){ let rq = 0, lastH = 0; new ResizeObserver(() => { const h = document.body.offsetHeight; if (Math.abs(h - lastH) < 2) return; lastH = h; cancelAnimationFrame(rq); rq = requestAnimationFrame(onResize); }).observe(document.body); }
+if (document.fonts) document.fonts.ready.then(onResize);
 onResize();
 requestAnimationFrame(frame);
