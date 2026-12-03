@@ -50,8 +50,16 @@ const mouse = { x: vw / 2, y: vh * .4, sx: vw / 2, sy: vh * .4, on: 0, son: 0 };
 const hero = $('#hero'), contact = $('#contatti'), ctaTitle = $('#cta-t');
 const rectTop = el => el.getBoundingClientRect().top + scrollY;
 let heroTop = 0, heroH = 1, contactTop = 0;
+// Altezza di riferimento STABILE: il canvas è alto 100vh (su telefono = schermo con barre nascoste),
+// così quando la barra dell'indirizzo compare/scompare durante lo scroll niente salta o vibra
+const glEl = $('#gl');
+const stableVh = () => (glEl && glEl.clientHeight) || innerHeight;
+// zona libera della hero su telefono: tra la riga in alto e il titolo
+const heroCopy = $('.hero-copy'), heroEyebrow = $('.hero-eyebrow');
+let band = null;
 function measure(){
-  vw = innerWidth; vh = innerHeight;
+  vw = innerWidth; vh = stableVh();
+  band = (hero && heroCopy && vw < 700) ? { top: heroEyebrow.offsetTop + heroEyebrow.offsetHeight + 14, bot: heroCopy.offsetTop - 16 } : null;
   if (hero){ heroTop = rectTop(hero); heroH = hero.offsetHeight - vh; }
   contactTop = contact ? rectTop(contact) : 1e9;
   hz && hz.measure();
@@ -196,7 +204,7 @@ function makeScene(){
 
   let dpr = 1;
   function resize(){
-    dpr = Math.min(devicePixelRatio || 1, vw < 700 ? 1.5 : 1.25);
+    dpr = Math.min(devicePixelRatio || 1, 1.25);
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
@@ -218,6 +226,13 @@ function makeScene(){
     const baseW = Math.min(vw * (vw < 700 ? .74 : .5), vh * .48 * 248 / 157);
     const shrink = lerp(1, vw < 700 ? .78 : .72, smooth(.04, .3, hp));
     let mW = baseW * shrink, mX = vw / 2, mY = lerp(vh * (vw < 700 ? .4 : .47), vh * (vw < 700 ? .3 : .33), smooth(.04, .3, hp));
+    // telefono: mentre compare il titolo la m. si sistema nello spazio libero sopra di esso, senza coprirlo
+    if (band){
+      const avail = Math.max(40, band.bot - band.top);
+      const fitW = Math.min(baseW, avail * .92 * 248 / 157);
+      const f = smooth(.0, .1, hp);
+      mW = lerp(baseW, fitW, f); mY = lerp(vh * .4, band.top + avail / 2, f);
+    }
     // ai contatti la m. si ricompone SOPRA il titolo, senza mai coprirlo
     const h2Top = ctaTitle ? ctaTitle.getBoundingClientRect().top : vh;
     let endW = Math.min(vw * (vw < 700 ? .36 : .26), vh * .26 * 248 / 157);
@@ -331,14 +346,14 @@ const hz = (() => {
   let dist = 0;
   function measure(){
     dist = Math.max(0, track.scrollWidth - innerWidth);
-    sec.style.height = reduce ? '' : (innerHeight + dist) + 'px';
+    sec.style.height = reduce ? '' : (vh + dist) + 'px';
   }
   function update(){
     const r = sec.getBoundingClientRect();
     const p = clamp(-r.top / Math.max(1, sec.offsetHeight - vh));
     if (reduce){ track.style.transform = ''; return; }
     track.style.transform = `translate3d(${-p * dist}px,0,0)`;
-    const sk = reduce ? 0 : clamp(-vel * .08, -7, 7);
+    const sk = (reduce || !finePointer) ? 0 : clamp(-vel * .08, -7, 7);
     cards.forEach(c => c.style.setProperty('--sk', sk.toFixed(2)));
   }
   return { measure, update };
@@ -482,7 +497,11 @@ function frame(t){
   requestAnimationFrame(frame);
 }
 function onResize(){ measure(); if (scene) scene.resize(); }
-addEventListener('resize', onResize);
+let lastW = innerWidth;
+addEventListener('resize', () => {
+  if (!finePointer && innerWidth === lastW && Math.abs(stableVh() - vh) < 2) return;
+  lastW = innerWidth; onResize();
+});
 addEventListener('load', onResize);
 onResize();
 requestAnimationFrame(frame);
