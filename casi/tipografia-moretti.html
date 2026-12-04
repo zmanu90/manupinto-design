@@ -2,153 +2,124 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tipografia Moretti — Gestionale clienti — Caso studio | manupinto.design</title>
 <meta name="description" content="Caso studio UX/UI: la scheda Nuovo cliente del gestionale di Tipografia Moretti. Tre dati per salvare, ogni ruolo vede solo ciò che gli serve.">
-<meta name="theme-color" content="#0E0E10">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CreativeWork","name":"Tipografia Moretti Gestionale clienti — caso studio","description":"Caso studio UX/UI: la scheda Nuovo cliente del gestionale di Tipografia Moretti. Tre dati per salvare, ogni ruolo vede solo ciò che gli serve.","creator":{"@type":"Person","name":"Emanuele Pinto","url":"https://manupinto.design/"}}
 </script>
-<link rel="stylesheet" href="../css/style.css">
+<meta name="theme-color" content="#0E0E10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/editoriale.css">
+<script>
+  // prima del disegno: animazioni attive di default, salvo scelta diversa del visitatore (niente introduzione nelle pagine interne)
+  (function(){ var d = document.documentElement, p = {};
+    try { p = JSON.parse(localStorage.getItem('edi-prefs') || '{}'); } catch(e){}
+    d.classList.add('js', 'inner');
+    var still = p.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.classList.add(still ? 'calm' : 'anim');
+    if (!still && window.CSS && CSS.supports('animation-timeline: view()')) d.classList.add('sda');
+    if (matchMedia('(pointer: fine)').matches) d.classList.add('fine');
+  })();
+</script>
 </head>
-<body class="case" data-words="TIPOGRAFIA MORETTI|NUOVO CLIENTE|GESTIONALE|UX / UI">
-<!-- Le parole del progetto scorrono dietro: le gocce di vetro le rivelano -->
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="lg" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>
-    <feGaussianBlur in="n" stdDeviation="2" result="nb"/>
-    <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
 
-<header class="nav" id="nav">
-  <div class="nav-pill glass">
-    <a href="../index.html" class="logotype" aria-label="manupinto.design, home"><b>manupinto</b><i></i><span>design</span></a>
-    <nav id="menu" aria-label="Principale">
-      <ul>
-        <li><a href="../index.html#servizi">Servizi</a></li>
-        <li><a href="../index.html#lavori">Lavori</a></li>
-        <li><a href="../index.html#metodo">Metodo</a></li>
-        <li><a href="../chi-sono.html">Chi sono</a></li>
-        <li><a href="../index.html#faq">FAQ</a></li>
-        <li class="menu-cta"><a href="#contatti" class="btn">Parliamo del tuo sito</a></li>
-      </ul>
-    </nav>
-    <a href="#contatti" class="btn btn-nav">Parliamo</a>
-    <button class="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-  </div>
+<header class="head" id="head">
+  <a class="logotype" href="../index.html" aria-label="manupinto.design, torna alla home"><b>manupinto</b><i>.</i>design</a>
+  <nav class="nav" id="nav" aria-label="Principale">
+    <ul id="menu">
+      <li><a href="../index.html#lavori" aria-current="page"><span>Lavori</span></a></li>
+      <li><a href="../chi-sono.html"><span>Chi sono</span></a></li>
+      <li><a href="../index.html#servizi"><span>Servizi</span></a></li>
+      <li><a href="../index.html#metodo"><span>Metodo</span></a></li>
+      <li><a href="../index.html#faq"><span>FAQ</span></a></li>
+    </ul>
+    <a class="pill-btn" href="#contatti">Parliamo <span aria-hidden="true">↗</span></a>
+  </nav>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><span></span><span></span></button>
 </header>
 
-<main>
-
-<!-- ============ HERO del caso ============ -->
-<section class="cs-hero2">
-  <div class="wrap">
-    <a class="back" href="../index.html#lavori">← Tutti i lavori</a>
-    <span class="label">Caso studio · Tipografia · Gestionale · UX/UI</span>
-    <h1 class="display cs-title">Tipografia Moretti <em>Gestionale clienti</em></h1>
+<main id="main">
+<section class="pg-hero cs-top dark wrap" data-head="dark" aria-labelledby="h1">
+  <a class="back" href="../index.html#lavori">← Tutti i lavori</a>
+  <div class="sec-row"><p class="lbl">Caso studio · Tipografia · Gestionale · UX/UI</p><p class="lbl">03 / 03</p></div>
+  <h1 class="pg-h1 cs-h1 rv" id="h1"><span class="ln"><span>Tipografia Moretti</span></span><span class="ln"><span><em>Gestionale clienti</em></span></span></h1>
+  <div class="cs-intro">
     <p class="lead">La scheda per registrare un nuovo cliente nel gestionale di una tipografia, tra ordini di stampa, preventivi e magazzino carta. Ogni cliente che entra in azienda passa da qui: se la scheda rallenta, rallenta la vendita.</p>
-    <dl class="cs-pills">
-      <div class="glass"><dt>Progetto</dt><dd>Anagrafica cliente</dd></div>
-      <div class="glass"><dt>Piattaforma</dt><dd>Gestionale web, desktop 1440 px</dd></div>
-      <div class="glass"><dt>Servizi</dt><dd>Analisi dei ruoli, wireframe, mockup, componenti</dd></div>
-      <div class="glass"><dt>Strumento</dt><dd>Figma</dd></div>
-    </dl>
+    <dl class="cs-info"><div><dt>Progetto</dt><dd>Anagrafica cliente</dd></div><div><dt>Piattaforma</dt><dd>Gestionale web, desktop 1440 px</dd></div><div><dt>Servizi</dt><dd>Analisi dei ruoli, wireframe, mockup, componenti</dd></div><div><dt>Strumento</dt><dd>Figma</dd></div></dl>
   </div>
 </section>
 
-<!-- ============ MOCKUP: desktop e smartphone a profondità diverse ============ -->
-<section class="cs-device-sec">
-  <div class="wrap">
-    <div class="cs-device solo">
-      <figure class="dev-desk glass" data-plx="-30"><img src="../img/casi/moretti-mockup-desktop.webp" alt="Tipografia Moretti: mockup desktop" width="1600" height="1064"></figure>
-    </div>
+<section class="cs-show dark solo" data-head="dark" aria-label="Il progetto">
+  <figure class="dev-desk"><img src="../img/casi/moretti-mockup-desktop.webp" alt="Tipografia Moretti: il progetto su computer" width="1600" height="1064"></figure>
+  
+</section>
+
+<section class="pg-sec cs-split dark wrap" data-head="dark" aria-labelledby="h-sfida">
+  <div class="cs-side"><p class="lbl">01 · La sfida</p><h2 class="h2 rv" id="h-sfida"><span class="ln"><span>Quattro persone, una sola scheda</span></span></h2></div>
+  <div class="cs-text"><p>La stessa scheda la usano persone diverse, in momenti diversi. <b>Laura</b> registra il cliente al banco, mentre è davanti a lei. <b>Anna</b> dall’amministrazione completa i dati fiscali. <b>Marco</b> è il commerciale di riferimento. Il <b>titolare</b> decide listino e sconti.</p><p>Una scheda unica con tutti i campi obbligatori costringeva Laura a far aspettare il cliente, e i dati mancanti generavano errori in fattura.</p></div>
+</section>
+
+<div class="paper" data-head="light">
+<section class="pg-sec wrap" aria-labelledby="h-ux">
+  <div class="sec-row"><p class="lbl">02 · Progettazione UX</p><p class="lbl">6 scelte</p></div>
+  <h2 class="h2 rv" id="h-ux"><span class="ln"><span>Salvare subito, completare dopo</span></span></h2>
+  <ol class="grid4 grid-light"><li><span class="g-n">01</span><h3>Tre dati per salvare</h3><p>Tipo, ragione sociale ed email o telefono: con questi si salva. L’ordine dei campi segue quello di Laura al banco: tipo → nome → contatti.</p></li><li><span class="g-n">02</span><h3>Il tipo cambia il modulo</h3><p>Privato, Azienda, Ente pubblico, Associazione. Per un privato compaiono nome e cognome, spariscono referenti, sito web, partita IVA, SDI e PEC. Cambiando tipo, i campi non più validi si svuotano con un avviso.</p></li><li><span class="g-n">03</span><h3>“Salva cliente” sempre visibile</h3><p>L’intestazione resta fissa anche in una scheda lunga: il pulsante principale non sparisce mai.</p></li><li><span class="g-n">04</span><h3>Un indice che segnala cosa manca</h3><p>A sinistra un indice fisso porta alle sezioni; un pallino arancione indica dove mancano dati, per esempio quelli fiscali.</p></li><li><span class="g-n">05</span><h3>Errori dove servono</h3><p>SDI e PEC sono raggruppati: l’errore “inserisci almeno uno dei due” compare sul gruppo, non su un singolo campo.</p></li><li><span class="g-n">06</span><h3>Permessi che si leggono</h3><p>Listino e sconto, che modifica solo il titolare, appaiono come testo con un lucchetto, non come campi grigi disabilitati. Privacy: la newsletter non è mai preselezionata e la data del consenso si registra da sola.</p></li></ol>
+</section>
+
+<section class="pg-sec wrap" aria-labelledby="h-ui">
+  <div class="sec-row"><p class="lbl">03 · Interfaccia UI</p><p class="lbl">Palette</p></div>
+  <div class="cs-split cs-split-in">
+    <div class="cs-side"><h2 class="h2 rv" id="h-ui"><span class="ln"><span>Un’interfaccia che si fa dimenticare</span></span></h2></div>
+    <div class="cs-text"><p>In un gestionale l’interfaccia deve sparire dietro al lavoro: fondo neutro, schede bianche per ogni sezione, una sola azione primaria per schermata. Il colore è riservato agli stati: il selezionato, l’obbligatorio, il dato mancante.</p></div>
+  </div>
+  <ul class="swatches"><li style="--c:#F9FAFC;color:#0E0E10"><b>#F9FAFC</b><span>fondo</span></li><li style="--c:#FFFFFF;color:#0E0E10"><b>#FFFFFF</b><span>schede</span></li><li style="--c:#0E1319"><b>#0E1319</b><span>testo</span></li><li style="--c:#D9991A"><b>#D9991A</b><span>dato mancante</span></li></ul>
+</section>
+</div>
+
+<section class="pg-sec dark wrap" data-head="dark" aria-labelledby="h-conv">
+  <div class="sec-row"><p class="lbl">04 · Conversione</p><p class="lbl">Il percorso</p></div>
+  <h2 class="h2 rv" id="h-conv"><span class="ln"><span>Dal cliente al banco al cliente registrato</span></span></h2>
+  <p class="pg-intro dim">Qui la conversione non è un clic su “acquista”, ma il momento in cui una persona davanti al banco diventa un cliente nel gestionale, pronta per un preventivo o un ordine. Meno passaggi significano meno attesa e meno errori.</p>
+  <ol class="flow-e"><li><span class="fl-n">1</span><b>Al banco</b><span>Il cliente arriva e chiede un preventivo</span></li><li><span class="fl-n">2</span><b>Tipo</b><span>Laura sceglie Privato o Azienda</span></li><li><span class="fl-n">3</span><b>Nome e contatto</b><span>Bastano questi per salvare</span></li><li><span class="fl-n">4</span><b>Cliente registrato</b><span>Anna completa i dati fiscali dopo, con calma</span></li></ol>
+  <h3 class="lbl res-t">Risultati</h3>
+  <ul class="results"><li><b>−58%</b><span>tempo per registrare un cliente</span></li><li><b>3</b><span>dati obbligatori per salvare</span></li><li><b>−80%</b><span>schede con dati fiscali errati</span></li><li><b>9/10</b><span>soddisfazione del banco</span></li></ul>
+  <p class="cs-note">Dati indicativi, in attesa dei numeri definitivi del cliente.</p>
+</section>
+
+<section class="contact dark wrap" id="contatti" data-head="dark" aria-labelledby="h-ct">
+  <p class="lbl">Hai un progetto in mente?</p>
+  <h2 class="h2 rv ct-h" id="h-ct"><span class="ln"><span>Hai un processo</span></span><span class="ln"><span>da <em>semplificare</em>?</span></span></h2>
+  <p class="ct-p">30 minuti di consulenza gratuita: analizzo il tuo sito e ti dico cosa migliorare.</p>
+  <p class="ct-mail"><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a> · <a href="tel:+393394808480">339 480 8480</a></p>
+  <div class="ct-cta">
+    <a class="btn btn-y" href="https://calendar.app.google/WmxuKRf2szPX972Y8" target="_blank" rel="noopener">Prenota la call gratuita</a>
+    <a class="btn btn-line" href="https://wa.me/393394808480?text=Ciao%20Emanuele%2C%20ho%20visto%20il%20tuo%20sito%20e%20vorrei%20qualche%20informazione." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
-<section class="sec cs-sec" aria-label="La sfida">
-  <div class="wrap">
-    <span class="label">01 · La sfida</span>
-    <h2 class="display lit">Quattro persone, una sola scheda</h2>
-    <div class="cs-body"><p>La stessa scheda la usano persone diverse, in momenti diversi. <b>Laura</b> registra il cliente al banco, mentre è davanti a lei. <b>Anna</b> dall’amministrazione completa i dati fiscali. <b>Marco</b> è il commerciale di riferimento. Il <b>titolare</b> decide listino e sconti.</p><p>Una scheda unica con tutti i campi obbligatori costringeva Laura a far aspettare il cliente, e i dati mancanti generavano errori in fattura.</p></div>
-  </div>
-</section>
-
-<section class="sec cs-sec" aria-label="Progettazione UX">
-  <div class="wrap">
-    <span class="label">02 · Progettazione UX</span>
-    <h2 class="display lit">Salvare subito, completare dopo</h2>
-    <div class="cs-cards">
-      <article class="cs-card glass tilt"><span class="cs-n">01</span><h3>Tre dati per salvare</h3><p>Tipo, ragione sociale ed email o telefono: con questi si salva. L’ordine dei campi segue quello di Laura al banco: tipo → nome → contatti.</p></article>
-      <article class="cs-card glass tilt"><span class="cs-n">02</span><h3>Il tipo cambia il modulo</h3><p>Privato, Azienda, Ente pubblico, Associazione. Per un privato compaiono nome e cognome, spariscono referenti, sito web, partita IVA, SDI e PEC. Cambiando tipo, i campi non più validi si svuotano con un avviso.</p></article>
-      <article class="cs-card glass tilt"><span class="cs-n">03</span><h3>“Salva cliente” sempre visibile</h3><p>L’intestazione resta fissa anche in una scheda lunga: il pulsante principale non sparisce mai.</p></article>
-      <article class="cs-card glass tilt"><span class="cs-n">04</span><h3>Un indice che segnala cosa manca</h3><p>A sinistra un indice fisso porta alle sezioni; un pallino arancione indica dove mancano dati, per esempio quelli fiscali.</p></article>
-      <article class="cs-card glass tilt"><span class="cs-n">05</span><h3>Errori dove servono</h3><p>SDI e PEC sono raggruppati: l’errore “inserisci almeno uno dei due” compare sul gruppo, non su un singolo campo.</p></article>
-      <article class="cs-card glass tilt"><span class="cs-n">06</span><h3>Permessi che si leggono</h3><p>Listino e sconto, che modifica solo il titolare, appaiono come testo con un lucchetto, non come campi grigi disabilitati. Privacy: la newsletter non è mai preselezionata e la data del consenso si registra da sola.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec cs-sec" aria-label="Interfaccia UI">
-  <div class="wrap">
-    <span class="label">03 · Interfaccia UI</span>
-    <h2 class="display lit">Un’interfaccia che si fa dimenticare</h2>
-    <div class="cs-body"><p>In un gestionale l’interfaccia deve sparire dietro al lavoro: fondo neutro, schede bianche per ogni sezione, una sola azione primaria per schermata. Il colore è riservato agli stati: il selezionato, l’obbligatorio, il dato mancante.</p></div>
-    <div class="cs-swatches">
-      <div class="sw glass"><i style="--c:#F9FAFC"></i><b>#F9FAFC</b><span>fondo</span></div>
-      <div class="sw glass"><i style="--c:#FFFFFF"></i><b>#FFFFFF</b><span>schede</span></div>
-      <div class="sw glass"><i style="--c:#0E1319"></i><b>#0E1319</b><span>testo</span></div>
-      <div class="sw glass"><i style="--c:#D9991A"></i><b>#D9991A</b><span>dato mancante</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec cs-sec" aria-label="Conversione">
-  <div class="wrap">
-    <span class="label">04 · Conversione</span>
-    <h2 class="display lit">Dal cliente al banco al cliente registrato</h2>
-    <div class="cs-body"><p>Qui la conversione non è un clic su “acquista”, ma il momento in cui una persona davanti al banco diventa un cliente nel gestionale, pronta per un preventivo o un ordine. Meno passaggi significano meno attesa e meno errori.</p></div>
-    <ol class="flow"><span class="flow-line" aria-hidden="true"><i></i></span>
-      <li><span class="flow-dot glass" aria-hidden="true">1</span><b>Al banco</b><span>Il cliente arriva e chiede un preventivo</span></li>
-      <li><span class="flow-dot glass" aria-hidden="true">2</span><b>Tipo</b><span>Laura sceglie Privato o Azienda</span></li>
-      <li><span class="flow-dot glass" aria-hidden="true">3</span><b>Nome e contatto</b><span>Bastano questi per salvare</span></li>
-      <li><span class="flow-dot glass" aria-hidden="true">4</span><b>Cliente registrato</b><span>Anna completa i dati fiscali dopo, con calma</span></li>
-    </ol>
-    <h3 class="cs-res-t">Risultati</h3>
-    <ul class="cs-results"><li class="cs-stat glass"><b>−58%</b><span>tempo per registrare un cliente</span></li><li class="cs-stat glass"><b>3</b><span>dati obbligatori per salvare</span></li><li class="cs-stat glass"><b>−80%</b><span>schede con dati fiscali errati</span></li><li class="cs-stat glass"><b>9/10</b><span>soddisfazione del banco</span></li></ul>
-    <p class="cs-note">Dati indicativi, in attesa dei numeri definitivi del cliente.</p>
-  </div>
-</section>
-
-<!-- ============ CONTATTI: le gocce ricompongono la m. ============ -->
-<section class="contact" id="contatti" aria-labelledby="cta-t">
-  <div class="wrap contact-in">
-    <h2 class="display" id="cta-t">Vuoi un sito che lavori così <em>anche per te?</em></h2>
-    <p>30 minuti di consulenza gratuita: analizzo il tuo sito e ti dico cosa migliorare.</p>
-    <a href="https://calendar.app.google/WmxuKRf2szPX972Y8" class="btn btn-big magnetic" target="_blank" rel="noopener">Prenota la call gratuita</a>
-    <div class="ways">
-      <a class="way glass" href="https://wa.me/393394808480?text=Ciao%20Emanuele%2C%20ho%20visto%20il%20tuo%20sito%20e%20vorrei%20qualche%20informazione." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span><small>WhatsApp</small><b>+39 339 480 8480</b></span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROSSIMO CASO ============ -->
-<section class="cs-next2">
-  <div class="wrap">
-    <span class="label">Prossimo caso studio</span>
-    <a class="next-big display" href="vincenzo-daloiso.html">Vincenzo Daloiso <span aria-hidden="true">→</span></a>
-    <a class="back" href="../index.html#lavori">← Tutti i lavori</a>
-  </div>
-</section>
+<a class="next-case dark" href="vincenzo-daloiso.html" data-head="dark" data-cursor="Apri">
+  <img src="../img/casi/daloiso-mockup-desktop.webp" alt="" loading="lazy">
+  <span class="next-in wrap"><span class="lbl">Prossimo caso studio</span><span class="next-t">Vincenzo Daloiso <b aria-hidden="true">→</b></span></span>
+</a>
 </main>
 
-<footer><div class="wrap"><span><b>manupinto</b>.design · Web &amp; Interaction Designer · Barletta (BT) · <a class="foot-mail" href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a></span><span><a href="../privacy.html">Privacy</a> · <a href="../cookie.html">Cookie</a> · <a href="https://www.instagram.com/manupinto.design/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/152quR2n3u8/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@manupinto.design" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.linkedin.com/in/emanuele-pinto-318668a2/" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+<footer class="foot dark" data-head="dark">
+  <div class="foot-grid wrap">
+    <div><p class="lbl">Mappa</p><ul><li><a href="../index.html#lavori">Lavori</a></li><li><a href="../chi-sono.html">Chi sono</a></li><li><a href="../index.html#servizi">Servizi</a></li><li><a href="../index.html#metodo">Metodo</a></li><li><a href="../index.html#faq">FAQ</a></li></ul></div>
+    <div><p class="lbl">Altrove</p><ul><li><a href="https://www.instagram.com/manupinto.design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/share/152quR2n3u8/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@manupinto.design" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.linkedin.com/in/emanuele-pinto-318668a2/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    <div><p class="lbl">Studio</p><ul><li>Barletta (BT), Puglia</li><li><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a></li><li><a href="tel:+393394808480">+39 339 480 8480</a></li></ul></div>
+    <div><p class="lbl">Preferenze</p><ul><li><button class="pref" type="button" data-pref="calm" aria-pressed="false">Animazioni: <b>attive</b></button></li><li><a href="../privacy.html">Privacy</a> · <a href="../cookie.html">Cookie</a></li></ul></div>
+  </div>
+  <p class="foot-logo" aria-hidden="true"><b>manupinto</b><i>.</i>design</p>
+  <div class="foot-bar wrap"><span>© 2026 manupinto.design</span><span>Progettato e sviluppato a Barletta</span><a href="#main">Torna su ↑</a></div>
+</footer>
 
-<script src="../js/main.js" defer></script>
+<div class="cursor" aria-hidden="true"><span></span></div>
+<script src="../js/editoriale.js" defer></script>
 </body>
 </html>

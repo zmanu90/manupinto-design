@@ -2,76 +2,93 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cookie policy | manupinto.design</title>
 <meta name="description" content="Quali cookie usa manupinto.design: nessun cookie di profilazione o statistica.">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#0E0E10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/editoriale.css">
+<script>
+  // prima del disegno: animazioni attive di default, salvo scelta diversa del visitatore (niente introduzione nelle pagine interne)
+  (function(){ var d = document.documentElement, p = {};
+    try { p = JSON.parse(localStorage.getItem('edi-prefs') || '{}'); } catch(e){}
+    d.classList.add('js', 'inner');
+    var still = p.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.classList.add(still ? 'calm' : 'anim');
+    if (!still && window.CSS && CSS.supports('animation-timeline: view()')) d.classList.add('sda');
+    if (matchMedia('(pointer: fine)').matches) d.classList.add('fine');
+  })();
+</script>
 </head>
-<body class="case legal-page" data-words="PRIVACY|TRASPARENZA|I TUOI DATI|NESSUN TRACCIAMENTO">
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
 
-<header class="nav" id="nav">
-  <div class="nav-pill glass">
-    <a href="index.html" class="logotype" aria-label="manupinto.design, home"><b>manupinto</b><i></i><span>design</span></a>
-    <nav id="menu" aria-label="Principale">
-      <ul>
-        <li><a href="index.html#servizi">Servizi</a></li>
-        <li><a href="index.html#lavori">Lavori</a></li>
-        <li><a href="index.html#metodo">Metodo</a></li>
-        <li><a href="chi-sono.html">Chi sono</a></li>
-        <li><a href="index.html#faq">FAQ</a></li>
-        <li class="menu-cta"><a href="index.html#contatti" class="btn">Parliamo del tuo sito</a></li>
-      </ul>
-    </nav>
-    <a href="index.html#contatti" class="btn btn-nav">Parliamo</a>
-    <button class="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-  </div>
+<header class="head" id="head">
+  <a class="logotype" href="index.html" aria-label="manupinto.design, torna alla home"><b>manupinto</b><i>.</i>design</a>
+  <nav class="nav" id="nav" aria-label="Principale">
+    <ul id="menu">
+      <li><a href="index.html#lavori"><span>Lavori</span></a></li>
+      <li><a href="chi-sono.html"><span>Chi sono</span></a></li>
+      <li><a href="index.html#servizi"><span>Servizi</span></a></li>
+      <li><a href="index.html#metodo"><span>Metodo</span></a></li>
+      <li><a href="index.html#faq"><span>FAQ</span></a></li>
+    </ul>
+    <a class="pill-btn" href="#contatti">Parliamo <span aria-hidden="true">↗</span></a>
+  </nav>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><span></span><span></span></button>
 </header>
 
-<main>
-<section class="legal">
-  <div class="wrap narrow">
-    <a class="back" href="index.html">← Torna al sito</a>
-    <span class="label">Informazioni legali</span>
-    <h1 class="display cs-title">Cookie <em>policy</em></h1>
-    <p class="legal-upd">Ultimo aggiornamento: 3 dicembre 2026</p>
-    <article class="legal-body glass">
-
+<main id="main">
+<div class="paper legal-pg" data-head="light">
+<section class="pg-sec legal wrap" aria-labelledby="h1">
+  <a class="back" href="index.html">← Torna al sito</a>
+  <div class="sec-row"><p class="lbl">Informazioni legali</p><p class="lbl">Ultimo aggiornamento: 3 dicembre 2026</p></div>
+  <h1 class="pg-h1 rv" id="h1"><span class="ln"><span>Cookie</span></span><span class="ln"><span><mark>policy</mark>.</span></span></h1>
+  <div class="legal-grid">
+    <nav class="legal-toc" aria-label="In questa pagina"><p class="lbl">In questa pagina</p><ol><li><a href="#s1">In breve</a></li><li><a href="#s2">Cosa usa il sito</a></li><li><a href="#s3">Se in futuro cambierà qualcosa</a></li><li><a href="#s4">Come gestire i cookie</a></li><li><a href="#s5">Contatti</a></li></ol></nav>
+    <article class="legal-body">
 <p>I cookie sono piccoli file che un sito salva nel tuo browser. Questa pagina spiega quali usa <b>manupinto.design</b>.</p>
 
-<h2>In breve</h2>
+<h2 id="s1">In breve</h2>
 <p><b>Questo sito non usa cookie di profilazione né di statistica.</b> Non ti traccio e non mostro pubblicità: per questo non trovi nessun banner da accettare.</p>
 
-<h2>Cosa usa il sito</h2>
+<h2 id="s2">Cosa usa il sito</h2>
 <ul>
   <li><b>Hosting su Cloudflare</b>: serve le pagine in modo veloce e sicuro, senza cookie di tracciamento.</li>
-  <li><b>Nessun cookie proprio.</b> Le animazioni e il menu funzionano senza salvare nulla sul tuo dispositivo.</li>
+  <li><b>Nessun cookie proprio.</b> Se scegli di fermare le animazioni dal piè di pagina, il browser ricorda solo questa preferenza (nella memoria locale del sito, non in un cookie), sul tuo dispositivo. Non viene inviata a nessuno.</li>
   <li><b>Google Fonts</b> (Google Ireland Ltd.): fornisce i caratteri tipografici. Non installa cookie, ma il tuo browser comunica a Google l'indirizzo IP per scaricarli.</li>
   <li><b>Link esterni</b> (per esempio WhatsApp, Instagram, LinkedIn o i siti dei clienti): quando li apri, valgono le regole sulla privacy e sui cookie di quei servizi.</li>
 </ul>
 
-<h2>Se in futuro cambierà qualcosa</h2>
+<h2 id="s3">Se in futuro cambierà qualcosa</h2>
 <p>Se aggiungerò strumenti di statistica (per esempio Google Analytics) o contenuti esterni che usano cookie, aggiornerò questa pagina e, quando la legge lo richiede, ti chiederò il consenso prima di attivarli.</p>
 
-<h2>Come gestire i cookie</h2>
+<h2 id="s4">Come gestire i cookie</h2>
 <p>Puoi vedere e cancellare i cookie dalle impostazioni del tuo browser (Chrome, Safari, Firefox, Edge) in qualsiasi momento.</p>
 
-<h2>Contatti</h2>
+<h2 id="s5">Contatti</h2>
 <p>Titolare: Emanuele Pinto, Barletta (BT). Per domande scrivi a <a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a>. Maggiori dettagli nella <a href="privacy.html">privacy policy</a>.</p>
-
     </article>
   </div>
 </section>
+</div>
 </main>
 
-<footer><div class="wrap"><span><b>manupinto</b>.design · Web &amp; Interaction Designer · Barletta (BT) · <a class="foot-mail" href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a></span><span><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a> · <a href="https://www.instagram.com/manupinto.design/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/152quR2n3u8/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@manupinto.design" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.linkedin.com/in/emanuele-pinto-318668a2/" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+<footer class="foot dark" data-head="dark">
+  <div class="foot-grid wrap">
+    <div><p class="lbl">Mappa</p><ul><li><a href="index.html#lavori">Lavori</a></li><li><a href="chi-sono.html">Chi sono</a></li><li><a href="index.html#servizi">Servizi</a></li><li><a href="index.html#metodo">Metodo</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+    <div><p class="lbl">Altrove</p><ul><li><a href="https://www.instagram.com/manupinto.design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/share/152quR2n3u8/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@manupinto.design" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.linkedin.com/in/emanuele-pinto-318668a2/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    <div><p class="lbl">Studio</p><ul><li>Barletta (BT), Puglia</li><li><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a></li><li><a href="tel:+393394808480">+39 339 480 8480</a></li></ul></div>
+    <div><p class="lbl">Preferenze</p><ul><li><button class="pref" type="button" data-pref="calm" aria-pressed="false">Animazioni: <b>attive</b></button></li><li><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></li></ul></div>
+  </div>
+  <p class="foot-logo" aria-hidden="true"><b>manupinto</b><i>.</i>design</p>
+  <div class="foot-bar wrap"><span>© 2026 manupinto.design</span><span>Progettato e sviluppato a Barletta</span><a href="#main">Torna su ↑</a></div>
+</footer>
 
-<script src="js/main.js" defer></script>
+<div class="cursor" aria-hidden="true"><span></span></div>
+<script src="js/editoriale.js" defer></script>
 </body>
 </html>
