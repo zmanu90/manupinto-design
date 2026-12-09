@@ -9,37 +9,48 @@
 <meta name="theme-color" content="#0E0E10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/editoriale.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/cinetica.css">
+<link rel="stylesheet" href="css/pagine.css">
 <script>
-  // prima del disegno: animazioni attive di default, salvo scelta diversa del visitatore (niente introduzione nelle pagine interne)
+  // prima del disegno: stesse preferenze della home (animazioni attive salvo scelta diversa del visitatore)
   (function(){ var d = document.documentElement, p = {};
-    try { p = JSON.parse(localStorage.getItem('edi-prefs') || '{}'); } catch(e){}
+    try { p = JSON.parse(localStorage.getItem('cin-prefs') || '{}'); } catch(e){}
     d.classList.add('js', 'inner');
     var still = p.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
     d.classList.add(still ? 'calm' : 'anim');
     if (!still && window.CSS && CSS.supports('animation-timeline: view()')) d.classList.add('sda');
-    if (matchMedia('(pointer: fine)').matches) d.classList.add('fine');
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) d.classList.add('fine');
   })();
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
 
-<header class="head" id="head">
-  <a class="logotype" href="index.html" aria-label="manupinto.design, torna alla home"><b>manupinto</b><i>.</i>design</a>
-  <nav class="nav" id="nav" aria-label="Principale">
-    <ul id="menu">
-      <li><a href="index.html#lavori"><span>Lavori</span></a></li>
-      <li><a href="chi-sono.html"><span>Chi sono</span></a></li>
-      <li><a href="index.html#servizi"><span>Servizi</span></a></li>
-      <li><a href="index.html#metodo"><span>Metodo</span></a></li>
-      <li><a href="index.html#faq"><span>FAQ</span></a></li>
-    </ul>
-    <a class="pill-btn" href="#contatti">Parliamo <span aria-hidden="true">↗</span></a>
+<header class="top">
+  <a class="logo glass" href="index.html" aria-label="manupinto.design, torna alla home"><b>manupinto</b><i>.</i>design</a>
+  <nav class="nav glass" aria-label="Principale">
+    <a href="index.html#lavori">Lavori</a><a href="chi-sono.html">Chi sono</a><a href="index.html#servizi">Servizi</a><a href="index.html#metodo">Metodo</a><a href="index.html#faq">FAQ</a>
+    <a class="nav-cta" href="index.html#contatti">Parliamo <span aria-hidden="true">↗</span></a>
   </nav>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><span></span><span></span></button>
 </header>
+
+<!-- da telefono: barra in basso, a portata di pollice -->
+<div class="dock glass">
+  <button class="dock-menu" type="button" aria-expanded="false" aria-controls="sheet"><span class="dock-ico" aria-hidden="true"><i></i><i></i></span><span class="dock-lbl">Menu</span></button>
+  <a class="dock-cta" href="index.html#contatti">Parliamo <span aria-hidden="true">↗</span></a>
+</div>
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Menu">
+    <a href="index.html"><small>00</small>Home</a>
+    <a href="index.html#lavori"><small>01</small>Lavori</a>
+    <a href="chi-sono.html"><small>02</small>Chi sono</a>
+    <a href="index.html#servizi"><small>03</small>Servizi</a>
+    <a href="index.html#metodo"><small>04</small>Metodo</a>
+    <a href="index.html#faq"><small>05</small>FAQ</a>
+  </nav>
+  <p class="sheet-foot"><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a><a href="tel:+393394808480">339 480 8480</a></p>
+</div>
 
 <main id="main">
 <div class="paper legal-pg" data-head="light">
@@ -77,18 +88,16 @@
 </div>
 </main>
 
-<footer class="foot dark" data-head="dark">
-  <div class="foot-grid wrap">
+<footer class="foot">
+  <div class="wrap foot-grid">
     <div><p class="lbl">Mappa</p><ul><li><a href="index.html#lavori">Lavori</a></li><li><a href="chi-sono.html">Chi sono</a></li><li><a href="index.html#servizi">Servizi</a></li><li><a href="index.html#metodo">Metodo</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
     <div><p class="lbl">Altrove</p><ul><li><a href="https://www.instagram.com/manupinto.design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/share/152quR2n3u8/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@manupinto.design" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.linkedin.com/in/emanuele-pinto-318668a2/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
     <div><p class="lbl">Studio</p><ul><li>Barletta (BT), Puglia</li><li><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a></li><li><a href="tel:+393394808480">+39 339 480 8480</a></li></ul></div>
-    <div><p class="lbl">Preferenze</p><ul><li><button class="pref" type="button" data-pref="calm" aria-pressed="false">Animazioni: <b>attive</b></button></li><li><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></li></ul></div>
+    <div><p class="lbl">Preferenze</p><ul><li><button class="pref" type="button" aria-pressed="false">Animazioni: <b>attive</b></button></li><li><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></li></ul></div>
   </div>
-  <p class="foot-logo" aria-hidden="true"><b>manupinto</b><i>.</i>design</p>
-  <div class="foot-bar wrap"><span>© 2026 manupinto.design</span><span>Progettato e sviluppato a Barletta</span><a href="#main">Torna su ↑</a></div>
+  <p class="foot-logo wrap" aria-hidden="true"><b>manupinto</b><i>.</i>design</p>
+  <div class="wrap foot-bar"><span>© 2026 manupinto.design</span><span>Progettato e sviluppato a Barletta</span><a href="#main">Torna su ↑</a></div>
 </footer>
-
-<div class="cursor" aria-hidden="true"><span></span></div>
-<script src="js/editoriale.js" defer></script>
+<script src="js/cinetica.js" defer></script>
 </body>
 </html>

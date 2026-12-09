@@ -9,10 +9,11 @@
 <meta property="og:title" content="manupinto.design — Web & Interaction Designer">
 <meta property="og:description" content="Siti web che spiegano in 5 secondi cosa fai e convincono il cliente a contattarti.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0E0E10">
+<meta name="theme-color" content="#F1EFEA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- un solo carattere variabile: Archivo, con larghezza (62–125) e peso (100–900) regolabili -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <!-- GEO/SEO: dati strutturati leggibili da Google e dai motori AI -->
 <script type="application/ld+json">
 {
@@ -43,234 +44,286 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="css/editoriale.css">
+<link rel="stylesheet" href="css/cinetica.css">
 <script>
-  // prima del disegno: animazioni attive di default, salvo scelta diversa del visitatore
+  // prima del disegno: animazioni attive salvo scelta diversa del visitatore; "sda" = il browser sa animare legando allo scorrimento
   (function(){ var d = document.documentElement, p = {};
-    try { p = JSON.parse(localStorage.getItem('edi-prefs') || '{}'); } catch(e){}
+    try { p = JSON.parse(localStorage.getItem('cin-prefs') || '{}'); } catch(e){}
     d.classList.add('js');
     var still = p.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
     d.classList.add(still ? 'calm' : 'anim');
-    if (!still) d.classList.add('intro-on'); // introduzione con la m.
-    if (!still && window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('timeline-scope: --a')) d.classList.add('sda');
-    if (matchMedia('(pointer: fine)').matches) d.classList.add('fine');
+    if (!still && window.CSS && CSS.supports('animation-timeline: view()')) d.classList.add('sda');
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) d.classList.add('fine');
   })();
 </script>
 </head>
 <body>
-<!-- introduzione: la m. al centro, poi il puntino si allarga e rivela l'apertura -->
-<div class="intro" aria-hidden="true">
-  <svg class="intro-m" viewBox="475 145 248 157"><path pathLength="1" d="M493.46 301.12 V203.16 A39.91 39.91 0 0 1 573.27 203.16 V301.12 M573.27 203.16 A39.91 39.91 0 0 1 653.08 203.16 V301.12"/><rect x="685.74" y="264.84" width="36.28" height="36.28"/></svg>
-</div>
 <a class="skip" href="#main">Vai al contenuto</a>
 
-<header class="head" id="head">
-  <a class="logotype" href="./" aria-label="manupinto.design, torna all'inizio"><b>manupinto</b><i>.</i>design</a>
-  <nav class="nav" id="nav" aria-label="Principale">
-    <ul id="menu">
-      <li><a href="#lavori"><span>Lavori</span></a></li>
-      <li><a href="#chi-sono"><span>Chi sono</span></a></li>
-      <li><a href="#servizi"><span>Servizi</span></a></li>
-      <li><a href="#metodo"><span>Metodo</span></a></li>
-      <li><a href="#faq"><span>FAQ</span></a></li>
-    </ul>
-    <a class="pill-btn" href="#contatti">Parliamo <span aria-hidden="true">↗</span></a>
+<!-- testata: logo e menu galleggiano in due pillole di vetro scuro, leggibili su qualsiasi fondo -->
+<header class="top">
+  <a class="logo glass" href="./" aria-label="manupinto.design, torna all'inizio"><b>manupinto</b><i>.</i>design</a>
+  <nav class="nav glass" aria-label="Principale">
+    <a href="#lavori">Lavori</a><a href="#chi-sono">Chi sono</a><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a><a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#contatti">Parliamo <span aria-hidden="true">↗</span></a>
   </nav>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><span></span><span></span></button>
 </header>
+
+<!-- da telefono: barra in basso, a portata di pollice -->
+<div class="dock glass">
+  <button class="dock-menu" type="button" aria-expanded="false" aria-controls="sheet"><span class="dock-ico" aria-hidden="true"><i></i><i></i></span><span class="dock-lbl">Menu</span></button>
+  <a class="dock-cta" href="#contatti">Parliamo <span aria-hidden="true">↗</span></a>
+</div>
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Menu">
+    <a href="#lavori"><small>01</small>Lavori</a>
+    <a href="#chi-sono"><small>02</small>Chi sono</a>
+    <a href="#servizi"><small>03</small>Servizi</a>
+    <a href="#metodo"><small>04</small>Metodo</a>
+    <a href="#faq"><small>05</small>FAQ</a>
+    <a href="#contatti"><small>06</small>Contatti</a>
+  </nav>
+  <p class="sheet-foot"><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a><a href="tel:+393394808480">339 480 8480</a></p>
+</div>
 
 <main id="main">
 
-<!-- ============ APERTURA ============ -->
-<section class="hero dark" data-head="dark" aria-labelledby="h1">
-  <div class="meta wrap">
-    <p class="lbl">Emanuele Pinto — Web &amp; Interaction Designer</p>
-    <p class="lbl hide-s">Barletta, Puglia · <span id="clock">--:--</span></p>
-    <p class="lbl">Portfolio — 2026</p>
-  </div>
-
-  <h1 class="hero-h wrap" id="h1">
-    <span class="ln"><span>Siti web <span class="pic pic-tog" aria-hidden="true"><i></i></span> che</span></span>
-    <span class="ln"><span>trasformano</span></span>
-    <span class="ln ind"><span>visite in</span></span>
-    <span class="ln end"><span><span class="pic pic-w pic-arr" aria-hidden="true"><svg viewBox="0 128 520 256"><path d="M22 256H492M392 156l100 100-100 100"/></svg></span> <em>clienti</em></span></span>
-  </h1>
-
-  <div class="hero-foot wrap">
-    <p class="hero-p">Progetto siti chiari, veloci e trovabili su Google e sulle AI: in 5 secondi il tuo cliente capisce cosa fai e perché scegliere te.</p>
-    <div class="hero-cta">
-      <a class="btn btn-y" href="#contatti">Consulenza gratuita</a>
-      <a class="btn btn-line" href="#lavori">Guarda i lavori</a>
+<!-- ============ APERTURA: il titolo si compone lettera per lettera; scorrendo, il punto giallo cresce e riempie lo schermo ============ -->
+<section class="hero" aria-labelledby="h1">
+  <div class="stage">
+    <div class="hero-meta wrap">
+      <p class="lbl"><i class="sq" aria-hidden="true"></i>Emanuele Pinto — Web &amp; Interaction Designer</p>
+      <p class="lbl hide-s">Barletta, Puglia · <span id="clock">--:--</span></p>
+      <p class="lbl">Portfolio 2026</p>
     </div>
-    <p class="lbl scroll-hint" aria-hidden="true">Scorri <span>↓</span></p>
-  </div>
-</section>
 
-<!-- ============ MANIFESTO ============ -->
-<section class="manifesto dark wrap" data-head="dark" aria-label="Manifesto">
-  <p class="lbl">Manifesto</p>
-  <p class="mf" id="mf">Progetto siti per chi ha un’attività vera e poco tempo da perdere: <b>chiari</b> in cinque secondi, <b>veloci</b> da smartphone, <b>trovabili</b> su Google e sulle AI.</p>
-  <div class="sec-row">
-    <p class="lbl">Lavori selezionati</p>
-    <p class="lbl">03 — casi studio</p>
-  </div>
-</section>
+    <h1 class="kh wrap" id="h1" aria-label="Siti web che trasformano visite in clienti.">
+      <span class="kl" aria-hidden="true"><span class="kw">Siti web che</span></span>
+      <span class="kl" aria-hidden="true"><span class="kw">trasformano</span></span>
+      <span class="kl" aria-hidden="true"><span class="kw">visite in</span></span>
+      <span class="kl kl-end" aria-hidden="true"><span class="kw">clienti</span><span class="kdot"></span></span>
+    </h1>
 
-<!-- ============ LAVORI: fogli a tutto schermo che si impilano ============ -->
-<section class="cases dark" id="lavori" data-head="dark" aria-label="Casi studio">
-  <article class="case">
-    <a class="case-in" href="casi/vincenzo-daloiso.html" data-cursor="Apri">
-      <picture class="case-img">
-        <source media="(orientation: portrait)" srcset="img/casi/daloiso-card.webp">
-        <img src="img/casi/daloiso-mockup-desktop.webp" alt="Il sito di Vincenzo Daloiso su computer" width="1600" height="1064" loading="lazy">
-      </picture>
-      <div class="case-top"><span class="lbl">Pasticceria e consulenza</span><span class="lbl">Sito web · UX · SEO</span></div>
-      <div class="case-bot">
-        <span class="case-n">01 <i>/ 03</i></span>
-        <h3 class="case-t">Vincenzo<br>Daloiso</h3>
-        <p class="case-d">Un sito che trasforma un curriculum da campione in richieste di consulenza.</p>
-        <span class="case-go" aria-hidden="true">Leggi il caso <b>→</b></span>
+    <div class="hero-foot wrap">
+      <p class="hero-p">Progetto siti chiari, veloci e trovabili su Google e sulle AI: in 5 secondi il tuo cliente capisce cosa fai e perché scegliere te.</p>
+      <div class="hero-cta">
+        <a class="btn btn-ink" href="#contatti">Consulenza gratuita</a>
+        <a class="btn btn-line" href="#lavori">Guarda i lavori</a>
       </div>
-    </a>
-  </article>
-  <article class="case">
-    <a class="case-in" href="casi/pape-coffee-lab.html" data-cursor="Apri">
-      <picture class="case-img">
-        <source media="(orientation: portrait)" srcset="img/casi/pape-card.webp">
-        <img src="img/casi/pape-mockup-desktop.webp" alt="Il sito di Papè Coffee Lab su computer" width="1600" height="1064" loading="lazy">
-      </picture>
-      <div class="case-top"><span class="lbl">Caffè e american bar</span><span class="lbl">Sito web · Mobile first</span></div>
-      <div class="case-bot">
-        <span class="case-n">02 <i>/ 03</i></span>
-        <h3 class="case-t">Papè<br>Coffee Lab</h3>
-        <p class="case-d">Dal primo sguardo al tavolo prenotato, pensato prima di tutto per lo smartphone.</p>
-        <span class="case-go" aria-hidden="true">Leggi il caso <b>→</b></span>
-      </div>
-    </a>
-  </article>
-  <article class="case">
-    <a class="case-in" href="casi/tipografia-moretti.html" data-cursor="Apri">
-      <picture class="case-img">
-        <source media="(orientation: portrait)" srcset="img/casi/moretti-card.webp">
-        <img src="img/casi/moretti-mockup-desktop.webp" alt="Il gestionale clienti della Tipografia Moretti" width="1600" height="1064" loading="lazy">
-      </picture>
-      <div class="case-top"><span class="lbl">Tipografia</span><span class="lbl">Gestionale · UX / UI</span></div>
-      <div class="case-bot">
-        <span class="case-n">03 <i>/ 03</i></span>
-        <h3 class="case-t">Tipografia<br>Moretti</h3>
-        <p class="case-d">Tre dati per salvare, ogni ruolo vede solo ciò che gli serve.</p>
-        <span class="case-go" aria-hidden="true">Leggi il caso <b>→</b></span>
-      </div>
-    </a>
-  </article>
-  <div class="cases-end wrap">
-    <p>Il prossimo può essere il tuo.</p>
-    <a class="btn btn-line" href="#contatti">Parliamone <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-
-<!-- ============ CHI SONO (carta chiara) ============ -->
-<div class="paper" data-head="light">
-<section class="about wrap" id="chi-sono" aria-labelledby="h-about">
-  <p class="lbl">Chi sono</p>
-  <div class="about-grid">
-    <div class="about-l">
-      <h2 class="h2 rv" id="h-about"><span class="ln"><span>Design con</span></span><span class="ln"><span>uno <mark>scopo</mark>.</span></span></h2>
-      <figure class="portrait">
-        <img src="img/emanuele-pinto.webp" alt="Emanuele Pinto, web designer a Barletta" width="960" height="1200" loading="lazy">
-        <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
-          <defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
-          <circle cx="60" cy="60" r="58"/>
-          <text><textPath href="#circ">Disponibile per nuovi progetti · Barletta · </textPath></text>
-          <rect x="54" y="54" width="12" height="12"/>
-        </svg>
-      </figure>
+      <p class="lbl hint" aria-hidden="true"><span>Scorri</span><i></i></p>
     </div>
-    <div class="about-r">
-      <p class="lead">Sono <b>Emanuele Pinto</b>, graphic e web designer a Barletta. Progetto siti per professionisti e attività locali che vogliono smettere di avere una vetrina e iniziare ad avere un venditore.</p>
-      <p>Mi sono laureato in <b>Grafica all’Accademia di Belle Arti di Bari</b> e oggi frequento il biennio in <b>Web Interaction Design</b> all’Accademia di Macerata. Per questo unisco tre mestieri che di solito stanno separati: grafica, UX e sviluppo.</p>
-      <p>Per te significa <b>un solo interlocutore</b>, dall’idea alla messa online: niente rimbalzi tra agenzia, grafico e programmatore, e un sito che parla come parli tu.</p>
-      <dl class="stats">
+  </div>
+</section>
+
+<!-- ============ MANIFESTO (giallo): le parole si accendono mentre scorri ============ -->
+<section class="mani" aria-label="Manifesto">
+  <div class="wrap">
+    <p class="lbl"><i class="sq ink" aria-hidden="true"></i>Manifesto</p>
+    <p class="mani-t" id="mani">Progetto siti per chi ha un’attività vera e poco tempo da perdere: <b>chiari</b> in cinque secondi, <b>veloci</b> da smartphone, <b>trovabili</b> su Google e sulle AI.</p>
+  </div>
+</section>
+
+<!-- ============ LAVORI: su computer scorrono in orizzontale; da telefono si sfogliano col dito ============ -->
+<section class="work" id="lavori" aria-labelledby="h-work">
+  <div class="work-stage">
+      <header class="work-intro wrap">
+        <p class="lbl"><i class="sq" aria-hidden="true"></i>Lavori selezionati</p>
+        <h2 class="h2" id="h-work">Siti che <em>lavorano</em> anche quando tu non ci sei.</h2>
+        <p class="work-p">Tre progetti, tre problemi diversi. Ogni caso racconta da dove siamo partiti e cosa è cambiato.</p>
+        <p class="lbl swipe hide-l" aria-hidden="true">Scorri di lato →</p>
+      </header>
+    <div class="work-track" id="track">
+
+      <article class="wcard">
+        <a href="casi/vincenzo-daloiso.html">
+          <figure class="wimg"><picture><source media="(max-width: 899px)" srcset="img/casi/daloiso-card.webp"><img src="img/casi/daloiso-mockup-desktop.webp" alt="Il sito di Vincenzo Daloiso su computer" width="1600" height="1064" loading="lazy" decoding="async"></picture><span class="wgo" aria-hidden="true">Apri <b>↗</b></span></figure>
+          <div class="winfo">
+            <span class="wn">01</span>
+            <h3>Vincenzo Daloiso</h3>
+            <p>Un sito che trasforma un curriculum da campione in richieste di consulenza.</p>
+            <ul class="chips"><li>Sito web</li><li>UX</li><li>SEO</li></ul>
+          </div>
+        </a>
+      </article>
+      <article class="wcard">
+        <a href="casi/pape-coffee-lab.html">
+          <figure class="wimg"><picture><source media="(max-width: 899px)" srcset="img/casi/pape-card.webp"><img src="img/casi/pape-mockup-desktop.webp" alt="Il sito di Papè Coffee Lab su computer" width="1600" height="1064" loading="lazy" decoding="async"></picture><span class="wgo" aria-hidden="true">Apri <b>↗</b></span></figure>
+          <div class="winfo">
+            <span class="wn">02</span>
+            <h3>Papè Coffee Lab</h3>
+            <p>Dal primo sguardo al tavolo prenotato, pensato prima di tutto per lo smartphone.</p>
+            <ul class="chips"><li>Sito web</li><li>Mobile first</li></ul>
+          </div>
+        </a>
+      </article>
+      <article class="wcard">
+        <a href="casi/tipografia-moretti.html">
+          <figure class="wimg"><picture><source media="(max-width: 899px)" srcset="img/casi/moretti-card.webp"><img src="img/casi/moretti-mockup-desktop.webp" alt="Il gestionale clienti della Tipografia Moretti" width="1600" height="1064" loading="lazy" decoding="async"></picture><span class="wgo" aria-hidden="true">Apri <b>↗</b></span></figure>
+          <div class="winfo">
+            <span class="wn">03</span>
+            <h3>Tipografia Moretti</h3>
+            <p>Tre dati per salvare, ogni ruolo vede solo ciò che gli serve.</p>
+            <ul class="chips"><li>Gestionale</li><li>UX / UI</li></ul>
+          </div>
+        </a>
+      </article>
+
+      <a class="wnext" href="#contatti"><span>Il prossimo può essere il tuo.</span><b>Parliamone <span aria-hidden="true">→</span></b></a>
+    </div>
+    <div class="work-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ============ CHI SONO ============ -->
+<section class="about" id="chi-sono" aria-labelledby="h-about">
+  <div class="wrap about-grid">
+    <figure class="portrait">
+      <div class="portrait-in"><img src="img/emanuele-pinto.webp" alt="Emanuele Pinto, web designer a Barletta" width="960" height="1200" loading="lazy" decoding="async"></div>
+      <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+        <circle cx="60" cy="60" r="58"/>
+        <text><textPath href="#circ" textLength="272" lengthAdjust="spacing">Disponibile per nuovi progetti · </textPath></text>
+        <rect x="54" y="54" width="12" height="12"/>
+      </svg>
+    </figure>
+    <div class="about-txt">
+      <p class="lbl"><i class="sq" aria-hidden="true"></i>Chi sono</p>
+      <h2 class="h2 rv" id="h-about">Design con uno <mark>scopo</mark>.</h2>
+      <p class="lead rv">Sono <b>Emanuele Pinto</b>, graphic e web designer a Barletta. Progetto siti per professionisti e attività locali che vogliono smettere di avere una vetrina e iniziare ad avere un venditore.</p>
+      <div class="cols rv">
+        <p>Mi sono laureato in <b>Grafica all’Accademia di Belle Arti di Bari</b> e oggi frequento il biennio in <b>Web Interaction Design</b> all’Accademia di Macerata. Per questo unisco tre mestieri che di solito stanno separati: grafica, UX e sviluppo.</p>
+        <p>Per te significa <b>un solo interlocutore</b>, dall’idea alla messa online: niente rimbalzi tra agenzia, grafico e programmatore, e un sito che parla come parli tu.</p>
+      </div>
+      <dl class="stats rv">
         <div><dt><span class="num" data-to="2">2</span><small>sec</small></dt><dd>per aprirsi, anche da smartphone</dd></div>
         <div><dt><span class="num" data-to="5">5</span><small>sec</small></dt><dd>per capire cosa fai e perché sceglierti</dd></div>
         <div><dt><span class="num">3–5</span><small>sett.</small></dt><dd>dalla strategia alla messa online</dd></div>
       </dl>
-      <a class="btn btn-dark" href="chi-sono.html">Più su di me <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ink rv" href="chi-sono.html">Più su di me <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
-<!-- ============ SERVIZI ============ -->
-<section class="services wrap" id="servizi" aria-labelledby="h-svc">
-  <p class="lbl">Servizi</p>
-  <h2 class="h2 rv" id="h-svc"><span class="ln"><span>Cosa faccio,</span></span><span class="ln"><span>in concreto.</span></span></h2>
-  <div class="acc">
-    <div class="acc-i open">
-      <h3><button type="button" aria-expanded="true" aria-controls="s1" id="b1"><span class="acc-n">01</span><span class="acc-t">Siti web &amp; landing</span><span class="acc-c">SW-01</span><span class="acc-x" aria-hidden="true"></span></button></h3>
-      <div class="acc-p" id="s1" role="region" aria-labelledby="b1"><div><p>Siti e landing page progettati per convertire, non solo per piacere: un messaggio chiaro in 5 secondi e un percorso guidato fino al contatto.</p><ul class="tags"><li>Strategia</li><li>Wireframe</li><li>UI design</li><li>Sviluppo</li><li>WhatsApp in un tocco</li></ul></div></div>
+<!-- ============ SERVIZI: griglia a blocchi (bento), ogni blocco mostra il servizio in piccolo ============ -->
+<section class="svc" id="servizi" aria-labelledby="h-svc">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="lbl"><i class="sq" aria-hidden="true"></i>Servizi</p>
+      <h2 class="h2 rv" id="h-svc">Cosa faccio, <em>in concreto</em>.</h2>
     </div>
-    <div class="acc-i">
-      <h3><button type="button" aria-expanded="false" aria-controls="s2" id="b2"><span class="acc-n">02</span><span class="acc-t">UX / UI &amp; interfacce</span><span class="acc-c">UX-02</span><span class="acc-x" aria-hidden="true"></span></button></h3>
-      <div class="acc-p" id="s2" role="region" aria-labelledby="b2"><div><p>Gestionali, aree riservate e app web: schermate pensate per chi le usa ogni giorno, con meno passaggi e meno errori.</p><ul class="tags"><li>User flow</li><li>Prototipi</li><li>Test con utenti</li><li>Design system</li></ul></div></div>
-    </div>
-    <div class="acc-i">
-      <h3><button type="button" aria-expanded="false" aria-controls="s3" id="b3"><span class="acc-n">03</span><span class="acc-t">SEO &amp; GEO</span><span class="acc-c">SG-03</span><span class="acc-x" aria-hidden="true"></span></button></h3>
-      <div class="acc-p" id="s3" role="region" aria-labelledby="b3"><div><p>SEO tecnica, contenuti chiari e dati strutturati: il tuo sito compare su Google e viene citato nelle risposte delle AI come ChatGPT.</p><ul class="tags"><li>SEO tecnica</li><li>Dati strutturati</li><li>Testi che rispondono</li><li>Velocità</li></ul></div></div>
-    </div>
-    <div class="acc-i">
-      <h3><button type="button" aria-expanded="false" aria-controls="s4" id="b4"><span class="acc-n">04</span><span class="acc-t">Identità &amp; social</span><span class="acc-c">ID-04</span><span class="acc-x" aria-hidden="true"></span></button></h3>
-      <div class="acc-p" id="s4" role="region" aria-labelledby="b4"><div><p>Un’identità visiva coerente tra logo, sito e social, così ti riconoscono ovunque ti trovino.</p><ul class="tags"><li>Logo</li><li>Colori e caratteri</li><li>Template per post e reel</li></ul></div></div>
+    <div class="bento">
+      <article class="card c-web rv">
+        <div class="viz v-web" aria-hidden="true">
+          <div class="br"><i></i><i></i><i></i><span>tuosito.it</span></div>
+          <div class="br-body"><b class="l1"></b><b class="l2"></b><b class="l3"></b><span class="br-btn">Contattami<span class="ptr"></span></span><span class="timer"><em>5s</em></span><span class="br-grid"><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="card-txt">
+          <span class="cn">01</span>
+          <h3>Siti web &amp; landing</h3>
+          <p>Siti e landing page progettati per convertire, non solo per piacere: un messaggio chiaro in 5 secondi e un percorso guidato fino al contatto.</p>
+          <ul class="chips"><li>Strategia</li><li>Wireframe</li><li>UI design</li><li>Sviluppo</li><li>WhatsApp in un tocco</li></ul>
+        </div>
+      </article>
+      <article class="card c-ux rv">
+        <div class="viz v-ux" aria-hidden="true"><i class="n n1"></i><i class="n n2"></i><i class="n n3"></i><span class="run"></span></div>
+        <div class="card-txt">
+          <span class="cn">02</span>
+          <h3>UX / UI &amp; interfacce</h3>
+          <p>Gestionali, aree riservate e app web: schermate pensate per chi le usa ogni giorno, con meno passaggi e meno errori.</p>
+          <ul class="chips"><li>User flow</li><li>Prototipi</li><li>Test con utenti</li><li>Design system</li></ul>
+        </div>
+      </article>
+      <article class="card c-seo rv">
+        <div class="viz v-seo" aria-hidden="true">
+          <div class="q"><span class="typed">web designer Barletta</span></div>
+          <div class="res"><i></i><span>manupinto.design</span><b></b></div>
+          <div class="ai"><span>Ti consiglio <b>manupinto.design</b></span></div>
+        </div>
+        <div class="card-txt">
+          <span class="cn">03</span>
+          <h3>SEO &amp; GEO</h3>
+          <p>SEO tecnica, contenuti chiari e dati strutturati: il tuo sito compare su Google e viene citato nelle risposte delle AI come ChatGPT.</p>
+          <ul class="chips"><li>SEO tecnica</li><li>Dati strutturati</li><li>Testi che rispondono</li><li>Velocità</li></ul>
+        </div>
+      </article>
+      <article class="card c-id rv">
+        <div class="viz v-id" aria-hidden="true"><span class="aa">Aa</span><i class="sw s1"></i><i class="sw s2"></i><i class="sw s3"></i></div>
+        <div class="card-txt">
+          <span class="cn">04</span>
+          <h3>Identità &amp; social</h3>
+          <p>Un’identità visiva coerente tra logo, sito e social, così ti riconoscono ovunque ti trovino.</p>
+          <ul class="chips"><li>Logo</li><li>Colori e caratteri</li><li>Template per post e reel</li></ul>
+        </div>
+      </article>
+      <a class="card c-cta rv" href="#contatti">
+        <span class="lbl">Un solo interlocutore</span>
+        <span class="cta-t">Dall’idea alla messa online, parli sempre con me.</span>
+        <span class="cta-go">Iniziamo <b aria-hidden="true">→</b></span>
+      </a>
     </div>
   </div>
 </section>
-</div>
 
-<!-- ============ METODO ============ -->
-<section class="method dark wrap" id="metodo" data-head="dark" aria-labelledby="h-met">
-  <div class="sec-row"><p class="lbl">Metodo</p><p class="lbl">4 passaggi · 3–5 settimane</p></div>
-  <h2 class="h2 rv" id="h-met"><span class="ln"><span>Un percorso chiaro,</span></span><span class="ln"><span>senza <em>sorprese</em>.</span></span></h2>
-  <ol class="rows">
-    <li class="row"><span class="row-n">01</span><span class="row-t">Ascolto</span><span class="row-d">Obiettivi, pubblico, concorrenti.</span><span class="row-dot" aria-hidden="true"></span></li>
-    <li class="row"><span class="row-n">02</span><span class="row-t">Strategia</span><span class="row-d">Messaggio, struttura, parole chiave.</span><span class="row-dot" aria-hidden="true"></span></li>
-    <li class="row"><span class="row-n">03</span><span class="row-t">Design</span><span class="row-d">Wireframe, UI e interazioni.</span><span class="row-dot" aria-hidden="true"></span></li>
-    <li class="row"><span class="row-n">04</span><span class="row-t">Lancio</span><span class="row-d">Sviluppo, test, misurazione.</span><span class="row-dot" aria-hidden="true"></span></li>
-  </ol>
+<!-- ============ METODO: la linea si riempie mentre scorri, i passaggi si accendono ============ -->
+<section class="method" id="metodo" aria-labelledby="h-met">
+  <div class="wrap method-grid">
+    <div class="method-l">
+      <p class="lbl"><i class="sq" aria-hidden="true"></i>Metodo · 4 passaggi · 3–5 settimane</p>
+      <h2 class="h2 rv" id="h-met">Un percorso chiaro, senza <em>sorprese</em>.</h2>
+    </div>
+    <ol class="steps" id="steps">
+      <li><span class="sn">01</span><div><h3>Ascolto</h3><p>Obiettivi, pubblico, concorrenti.</p></div></li>
+      <li><span class="sn">02</span><div><h3>Strategia</h3><p>Messaggio, struttura, parole chiave.</p></div></li>
+      <li><span class="sn">03</span><div><h3>Design</h3><p>Wireframe, UI e interazioni.</p></div></li>
+      <li><span class="sn">04</span><div><h3>Lancio</h3><p>Sviluppo, test, misurazione.</p></div></li>
+    </ol>
+  </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="faq dark wrap" id="faq" data-head="dark" aria-labelledby="h-faq">
-  <div class="sec-row"><p class="lbl">Domande frequenti</p><p class="lbl">FAQ</p></div>
-  <h2 class="visually-hidden" id="h-faq">Domande frequenti</h2>
-  <details class="q"><summary><span>Quanto tempo serve per realizzare un sito?</span><i aria-hidden="true"></i></summary><p>Un sito vetrina richiede in media 3–5 settimane, dalla strategia alla messa online.</p></details>
-  <details class="q"><summary><span>Il sito sarà visibile su Google e sulle AI come ChatGPT?</span><i aria-hidden="true"></i></summary><p>Sì: struttura dei contenuti, dati strutturati e testi chiari sono pensati per SEO e GEO fin dal wireframe.</p></details>
-  <details class="q"><summary><span>Lavori solo in Puglia?</span><i aria-hidden="true"></i></summary><p>Ho base a Barletta e lavoro con clienti in Puglia e in tutta Italia, anche da remoto.</p></details>
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="lbl"><i class="sq" aria-hidden="true"></i>Domande frequenti</p>
+      <h2 class="h2 rv" id="h-faq">Prima di <em>chiedere</em>.</h2>
+    </div>
+    <div class="qs">
+      <details name="faq"><summary>Quanto tempo serve per realizzare un sito?<i aria-hidden="true"></i></summary><p>Un sito vetrina richiede in media 3–5 settimane, dalla strategia alla messa online.</p></details>
+      <details name="faq"><summary>Il sito sarà visibile su Google e sulle AI come ChatGPT?<i aria-hidden="true"></i></summary><p>Sì: struttura dei contenuti, dati strutturati e testi chiari sono pensati per SEO e GEO fin dal wireframe.</p></details>
+      <details name="faq"><summary>Lavori solo in Puglia?<i aria-hidden="true"></i></summary><p>Ho base a Barletta e lavoro con clienti in Puglia e in tutta Italia, anche da remoto.</p></details>
+    </div>
+  </div>
 </section>
 
-<!-- ============ CONTATTI ============ -->
-<section class="contact dark wrap" id="contatti" data-head="dark" aria-labelledby="h-ct">
-  <p class="lbl">Hai un progetto in mente?</p>
-  <h2 class="big-word" id="h-ct"><a href="mailto:emanueleimmagina@gmail.com" data-cursor="Scrivi">Parliamo<i>.</i></a></h2>
-  <p class="ct-p">30 minuti di consulenza gratuita: analizzo il tuo sito e ti dico cosa migliorare.</p>
-  <p class="ct-mail"><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a> · <a href="tel:+393394808480">339 480 8480</a></p>
-  <div class="ct-cta">
-    <a class="btn btn-y" href="https://calendar.app.google/WmxuKRf2szPX972Y8" target="_blank" rel="noopener">Prenota la call gratuita</a>
-    <a class="btn btn-line" href="https://wa.me/393394808480?text=Ciao%20Emanuele%2C%20ho%20visto%20il%20tuo%20sito%20e%20vorrei%20qualche%20informazione." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+<!-- ============ CONTATTI (giallo) ============ -->
+<section class="contact" id="contatti" aria-labelledby="h-ct">
+  <div class="marq" aria-hidden="true"><div class="marq-in"><span>Consulenza gratuita</span><i></i><span>30 minuti</span><i></i><span>Barletta e tutta Italia</span><i></i><span>Consulenza gratuita</span><i></i><span>30 minuti</span><i></i><span>Barletta e tutta Italia</span><i></i></div></div>
+  <div class="wrap">
+    <p class="lbl"><i class="sq ink" aria-hidden="true"></i>Hai un progetto in mente?</p>
+    <h2 class="big" id="h-ct"><a href="mailto:emanueleimmagina@gmail.com">Parliamo<i></i></a></h2>
+    <div class="ct-row">
+      <p class="ct-p">30 minuti di consulenza gratuita: analizzo il tuo sito e ti dico cosa migliorare.</p>
+      <div class="ct-cta">
+        <a class="btn btn-ink" href="https://calendar.app.google/WmxuKRf2szPX972Y8" target="_blank" rel="noopener">Prenota la call gratuita</a>
+        <a class="btn btn-line" href="https://wa.me/393394808480?text=Ciao%20Emanuele%2C%20ho%20visto%20il%20tuo%20sito%20e%20vorrei%20qualche%20informazione." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="ct-mail"><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a><a href="tel:+393394808480">339 480 8480</a></p>
   </div>
 </section>
 </main>
 
-<footer class="foot dark" data-head="dark">
-  <div class="foot-grid wrap">
+<footer class="foot">
+  <div class="wrap foot-grid">
     <div><p class="lbl">Mappa</p><ul><li><a href="#lavori">Lavori</a></li><li><a href="chi-sono.html">Chi sono</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#metodo">Metodo</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><p class="lbl">Altrove</p><ul><li><a href="https://www.instagram.com/manupinto.design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/share/152quR2n3u8/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@manupinto.design" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.linkedin.com/in/emanuele-pinto-318668a2/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
     <div><p class="lbl">Studio</p><ul><li>Barletta (BT), Puglia</li><li><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a></li><li><a href="tel:+393394808480">+39 339 480 8480</a></li></ul></div>
-    <div><p class="lbl">Preferenze</p><ul><li><button class="pref" type="button" data-pref="calm" aria-pressed="false">Animazioni: <b>attive</b></button></li><li><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></li></ul></div>
+    <div><p class="lbl">Preferenze</p><ul><li><button class="pref" type="button" aria-pressed="false">Animazioni: <b>attive</b></button></li><li><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></li></ul></div>
   </div>
-  <p class="foot-logo" aria-hidden="true"><b>manupinto</b><i>.</i>design</p>
-  <div class="foot-bar wrap"><span>© 2026 manupinto.design</span><span>Progettato e sviluppato a Barletta</span><a href="#main">Torna su ↑</a></div>
+  <p class="foot-logo wrap" aria-hidden="true"><b>manupinto</b><i>.</i>design</p>
+  <div class="wrap foot-bar"><span>© 2026 manupinto.design</span><span>Progettato e sviluppato a Barletta</span><a href="#main">Torna su ↑</a></div>
 </footer>
 
-<div class="cursor" aria-hidden="true"><span></span></div>
-<script src="js/editoriale.js" defer></script>
+<script src="js/cinetica.js" defer></script>
 </body>
 </html>
