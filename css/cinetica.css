@@ -56,7 +56,8 @@ html.js.anim .rv.in{opacity:1;transform:none}
 
 /* ---------- testata ---------- */
 .glass{background:rgba(14,14,16,.74);color:var(--paper);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.08);border-radius:999px}
-.top{position:fixed;z-index:80;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px max(12px, calc(var(--gut) - 10px));pointer-events:none}
+/* contenitore massimo: su schermi grandi logo e menu restano allineati ai bordi dei contenuti (1320px), non ai bordi dello schermo */
+.top{position:fixed;z-index:80;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px max(12px, calc(var(--gut) - 10px), calc((100% - 1320px) / 2 - 10px));pointer-events:none}
 .top > *{pointer-events:auto}
 .logo{padding:11px 18px;font:400 .98rem/1 var(--font);text-decoration:none;letter-spacing:-.01em}
 .logo b{font-weight:700}
@@ -400,8 +401,9 @@ html.calm .qs details::details-content{transition:none}
 /* =========================================================
    CONTATTI (giallo)
    ========================================================= */
-.contact{background:var(--yel);color:var(--ink);padding:0 0 clamp(80px, 12vh, 140px);overflow:clip}
-.marq{background:var(--ink);color:var(--yel);transform:rotate(-1.6deg) scale(1.04);margin:clamp(40px, 6vh, 70px) 0 clamp(60px, 10vh, 120px);padding:16px 0;overflow:hidden}
+.contact{background:var(--yel);color:var(--ink);padding:0 0 clamp(80px, 12vh, 140px);overflow-x:clip;overflow-y:visible;display:flow-root;position:relative;z-index:1}
+/* la banda nera sta a cavallo tra la sezione chiara e quella gialla: metà sopra, metà sotto, senza tagli */
+.marq{background:var(--ink);color:var(--yel);transform:rotate(-1.6deg) scale(1.04);margin:calc(-16px - clamp(.6rem, 1.2vw, 1rem)) 0 clamp(60px, 10vh, 120px);padding:16px 0;overflow:hidden}
 .marq-in{display:flex;align-items:center;width:max-content;animation:marq 26s linear infinite}
 .marq span{font:900 clamp(1.2rem, 2.4vw, 2rem)/1 var(--font);font-stretch:118%;text-transform:uppercase;padding:0 26px;white-space:nowrap}
 .marq i{width:12px;height:12px;background:var(--yel);flex:none}
