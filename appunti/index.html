@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appunti di UX e web design | manupinto.design</title>
+<meta name="description" content="Appunti di UX, UI e web design: tendenze, errori e trucchi spiegati in breve da Emanuele Pinto, web designer a Barletta. Ogni appunto nasce da un reel o da un post.">
+<link rel="canonical" href="https://manupinto.design/appunti/">
+<meta property="og:title" content="Appunti di UX e web design | manupinto.design">
+<meta property="og:description" content="Appunti di UX, UI e web design: tendenze, errori e trucchi spiegati in breve da Emanuele Pinto, web designer a Barletta. Ogni appunto nasce da un reel o da un post.">
+<meta property="og:url" content="https://manupinto.design/appunti/">
+<meta property="og:locale" content="it_IT">
+<meta name="theme-color" content="#0E0E10">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Appunti di manupinto.design", "url": "https://manupinto.design/appunti/", "description": "Appunti di UX, UI e web design: tendenze, errori e trucchi spiegati in breve da Emanuele Pinto, web designer a Barletta. Ogni appunto nasce da un reel o da un post.", "inLanguage": "it-IT", "author": {"@type": "Person", "name": "Emanuele Pinto", "url": "https://manupinto.design/chi-sono.html", "jobTitle": "Web & Interaction Designer"}, "blogPost": [{"@type": "BlogPosting", "headline": "Dov’è finito il pulsante “Nuova chat” di ChatGPT?", "datePublished": "2026-12-09", "url": "https://manupinto.design/appunti/chatgpt-pulsante-nuova-chat.html"}, {"@type": "BlogPosting", "headline": "Perché alcuni pop-up sono fastidiosi apposta?", "datePublished": "2026-12-06", "url": "https://manupinto.design/appunti/attrito-intenzionale-ux-popup.html"}, {"@type": "BlogPosting", "headline": "Pantone 2027 Aqua Splash: si può usare con il testo bianco?", "datePublished": "2026-12-05", "url": "https://manupinto.design/appunti/pantone-2027-aqua-splash-contrasto.html"}, {"@type": "BlogPosting", "headline": "Perché tutti condividono lo Spotify Wrapped?", "datePublished": "2026-12-04", "url": "https://manupinto.design/appunti/spotify-wrapped-ux-condivisione.html"}, {"@type": "BlogPosting", "headline": "Il tuo sito sembra fatto con l’AI? 3 segnali per accorgertene", "datePublished": "2026-12-01", "url": "https://manupinto.design/appunti/sito-sembra-fatto-con-ai.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/cinetica.css">
+<link rel="stylesheet" href="../css/pagine.css">
+<script>
+  // prima del disegno: stesse preferenze della home (animazioni attive salvo scelta diversa del visitatore)
+  (function(){ var d = document.documentElement, p = {};
+    try { p = JSON.parse(localStorage.getItem('cin-prefs') || '{}'); } catch(e){}
+    d.classList.add('js', 'inner');
+    var still = p.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.classList.add(still ? 'calm' : 'anim');
+    if (!still && window.CSS && CSS.supports('animation-timeline: view()')) d.classList.add('sda');
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) d.classList.add('fine');
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="top">
+  <a class="logo glass" href="../index.html" aria-label="manupinto.design, torna alla home"><b>manupinto</b><i>.</i>design</a>
+  <nav class="nav glass" aria-label="Principale">
+    <a href="../index.html#lavori">Lavori</a><a href="../chi-sono.html">Chi sono</a><a href="../index.html#servizi">Servizi</a><a href="../appunti/index.html" aria-current="page">Appunti</a><a href="../index.html#metodo">Metodo</a><a href="../index.html#faq">FAQ</a>
+    <a class="nav-cta" href="#contatti">Parliamo <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<!-- da telefono: barra in basso, a portata di pollice -->
+<div class="dock glass">
+  <button class="dock-menu" type="button" aria-expanded="false" aria-controls="sheet"><span class="dock-ico" aria-hidden="true"><i></i><i></i></span><span class="dock-lbl">Menu</span></button>
+  <a class="dock-cta" href="#contatti">Parliamo <span aria-hidden="true">↗</span></a>
+</div>
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Menu">
+    <a href="../index.html"><small>00</small>Home</a><a href="../index.html#lavori"><small>01</small>Lavori</a><a href="../chi-sono.html"><small>02</small>Chi sono</a><a href="../index.html#servizi"><small>03</small>Servizi</a><a href="../appunti/index.html"><small>04</small>Appunti</a><a href="../index.html#metodo"><small>05</small>Metodo</a><a href="../index.html#faq"><small>06</small>FAQ</a>
+  </nav>
+  <p class="sheet-foot"><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a><a href="tel:+393394808480">339 480 8480</a></p>
+</div>
+
+<main id="main">
+<section class="pg-hero ap-hero dark wrap" data-head="dark" aria-labelledby="h1">
+  <a class="back" href="../index.html">← Home</a>
+  <div class="sec-row"><p class="lbl">Appunti · 5 appunti</p><p class="lbl">Colore · UX · Web design</p></div>
+  <h1 class="pg-h1 rv" id="h1"><span class="ln"><span>Appunti</span></span></h1>
+  <p class="lead ap-lead rv">Tendenze, errori e trucchi di <b>UX, UI e web design</b> spiegati in breve. Ogni appunto nasce da un mio reel o post e lo approfondisce: cosa succede, perché conta e cosa c’entra con il tuo sito.</p>
+</section>
+
+<div class="paper" data-head="light">
+<section class="pg-sec wrap" aria-label="Tutti gli appunti">
+  <div class="ap-grid ap-grid-all">
+    <article class="ap-card rv"><a href="chatgpt-pulsante-nuova-chat.html"><div class="ap-cover s-ink" aria-hidden="true"><span class="ap-k"><i class="ap-tri"></i>Reel</span><b class="ap-big f-big">⋯</b><span class="ap-note">Dov’è?</span></div><p class="ap-meta"><span>UX</span><time datetime="2026-12-09">9 dicembre 2026</time></p><h2>Dov’è finito il pulsante “Nuova chat” di ChatGPT?</h2><p class="ap-ex">Nel nuovo design dell’app è stato spostato dentro il menu “⋯”. È un errore UX classico: l’azione che si usa più spesso dovrebbe restare sempre visibile, a un tocco di distanza.</p><span class="ap-go">Leggi l’appunto <b aria-hidden="true">→</b></span></a></article><article class="ap-card rv"><a href="attrito-intenzionale-ux-popup.html"><div class="ap-cover s-yel" aria-hidden="true"><span class="ap-k"><i class="ap-tri"></i>Reel</span><b class="ap-big f-long">Sei sicuro?</b><span class="ap-note">Sì · No</span></div><p class="ap-meta"><span>UX</span><time datetime="2026-12-06">6 dicembre 2026</time></p><h2>Perché alcuni pop-up sono fastidiosi apposta?</h2><p class="ap-ex">Perché a volte rallentare chi usa un’interfaccia è la scelta giusta. Si chiama attrito intenzionale: un passaggio in più, messo apposta, per evitare un errore costoso. Se però è usato nel momento sbagliato fa chiudere l’app.</p><span class="ap-go">Leggi l’appunto <b aria-hidden="true">→</b></span></a></article><article class="ap-card rv"><a href="pantone-2027-aqua-splash-contrasto.html"><div class="ap-cover s-aqua" aria-hidden="true"><span class="ap-k"><i class="ap-tri"></i>Reel</span><b class="ap-big f-mid">1,8:1</b><span class="ap-note">Illeggibile</span></div><p class="ap-meta"><span>Colore</span><time datetime="2026-12-05">5 dicembre 2026</time></p><h2>Pantone 2027 Aqua Splash: si può usare con il testo bianco?</h2><p class="ap-ex">No: con il testo bianco sopra il contrasto resta sotto 2:1, mentre le linee guida WCAG chiedono almeno 4,5:1 per il testo normale. Usalo come sfondo con testo scuro, oppure come accento per bordi, icone e dettagli.</p><span class="ap-go">Leggi l’appunto <b aria-hidden="true">→</b></span></a></article><article class="ap-card rv"><a href="spotify-wrapped-ux-condivisione.html"><div class="ap-cover s-ink-yel" aria-hidden="true"><span class="ap-k"><i class="ap-tri"></i>Carosello</span><b class="ap-big f-big">#1</b><span class="ap-note">Il tuo anno</span></div><p class="ap-meta"><span>UX</span><time datetime="2026-12-04">4 dicembre 2026</time></p><h2>Perché tutti condividono lo Spotify Wrapped?</h2><p class="ap-ex">Perché è progettato per esserlo: parla di te, ha il formato giusto per le storie e arriva una volta l’anno, come un appuntamento. Sono tre leve UX che funzionano anche fuori da Spotify.</p><span class="ap-go">Leggi l’appunto <b aria-hidden="true">→</b></span></a></article><article class="ap-card rv"><a href="sito-sembra-fatto-con-ai.html"><div class="ap-cover s-paper" aria-hidden="true"><span class="ap-k"><i class="ap-tri"></i>Reel</span><b class="ap-big f-mid">AI?</b><span class="ap-note">Prima → dopo</span></div><p class="ap-meta"><span>Web design</span><time datetime="2026-12-01">1 dicembre 2026</time></p><h2>Il tuo sito sembra fatto con l’AI? 3 segnali per accorgertene</h2><p class="ap-ex">Se ha un titolo generico con la sfumatura viola, card tutte uguali e nessuna persona vera, probabilmente sì. Per renderlo umano servono parole tue, una gerarchia chiara e foto reali di chi c’è dietro.</p><span class="ap-go">Leggi l’appunto <b aria-hidden="true">→</b></span></a></article>
+  </div>
+  <p class="ap-follow">Nuovi appunti ogni settimana. Li trovi prima su <a href="https://www.instagram.com/manupinto.design/" target="_blank" rel="noopener">Instagram</a> e <a href="https://www.tiktok.com/@manupinto.design" target="_blank" rel="noopener">TikTok</a>.</p>
+</section>
+</div>
+
+<section class="contact dark wrap" id="contatti" data-head="dark" aria-labelledby="h-ct">
+  <p class="lbl">Hai un progetto in mente?</p>
+  <h2 class="h2 rv ct-h" id="h-ct"><span class="ln"><span>Ti è venuta un’idea</span></span><span class="ln"><span><em>per il tuo sito</em>?</span></span></h2>
+  <p class="ct-p">30 minuti di consulenza gratuita: analizzo il tuo sito e ti dico cosa migliorare.</p>
+  <p class="ct-mail"><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a> · <a href="tel:+393394808480">339 480 8480</a></p>
+  <div class="ct-cta">
+    <a class="btn btn-y" href="https://calendar.app.google/WmxuKRf2szPX972Y8" target="_blank" rel="noopener">Prenota la call gratuita</a>
+    <a class="btn btn-line" href="https://wa.me/393394808480?text=Ciao%20Emanuele%2C%20ho%20letto%20un%20tuo%20appunto%20e%20vorrei%20qualche%20informazione." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><p class="lbl">Mappa</p><ul><li><a href="../index.html#lavori">Lavori</a></li><li><a href="../chi-sono.html">Chi sono</a></li><li><a href="../index.html#servizi">Servizi</a></li><li><a href="../appunti/index.html">Appunti</a></li><li><a href="../index.html#metodo">Metodo</a></li><li><a href="../index.html#faq">FAQ</a></li></ul></div>
+    <div><p class="lbl">Altrove</p><ul><li><a href="https://www.instagram.com/manupinto.design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/share/152quR2n3u8/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@manupinto.design" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.linkedin.com/in/emanuele-pinto-318668a2/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    <div><p class="lbl">Studio</p><ul><li>Barletta (BT), Puglia</li><li><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a></li><li><a href="tel:+393394808480">+39 339 480 8480</a></li></ul></div>
+    <div><p class="lbl">Preferenze</p><ul><li><button class="pref" type="button" aria-pressed="false">Animazioni: <b>attive</b></button></li><li><a href="../privacy.html">Privacy</a> · <a href="../cookie.html">Cookie</a></li></ul></div>
+  </div>
+  <p class="foot-logo wrap" aria-hidden="true"><b>manupinto</b><i>.</i>design</p>
+  <div class="wrap foot-bar"><span>© 2026 manupinto.design</span><span>Progettato e sviluppato a Barletta</span><a href="#main">Torna su ↑</a></div>
+</footer>
+<script src="../js/cinetica.js" defer></script>
+</body>
+</html>

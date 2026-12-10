@@ -1,0 +1,125 @@
+{
+  "_come_si_usa": "Aggiungi un nuovo appunto in cima alla lista 'appunti', poi lancia: python3 strumenti/genera-appunti.py — rigenera le pagine, l'elenco, la sezione in home e la sitemap.",
+  "appunti": [
+    {
+      "slug": "chatgpt-pulsante-nuova-chat",
+      "data": "2026-12-09",
+      "tema": "UX",
+      "titolo": "Dov’è finito il pulsante “Nuova chat” di ChatGPT?",
+      "descrizione": "Nel nuovo design dell’app ChatGPT il pulsante “Nuova chat” è finito nel menu ⋯. Una lezione UX semplice: l’azione che usi di più deve restare sempre a vista.",
+      "in_breve": "Nel nuovo design dell’app è stato spostato dentro il menu “⋯”. È un errore UX classico: l’azione che si usa più spesso dovrebbe restare sempre visibile, a un tocco di distanza.",
+      "copertina": {"testo": "⋯", "stile": "ink", "nota": "Dov’è?"},
+      "social": {"tipo": "reel", "id": "DguQ0dEh-Ua", "url": "https://www.instagram.com/reel/DguQ0dEh-Ua/"},
+      "corpo": [
+        {"p": "Se negli ultimi giorni hai aperto l’app di ChatGPT e hai cercato il pulsante <b>“Nuova chat”</b> senza trovarlo, non sei il solo. Con il nuovo design è finito dentro il menu con i tre puntini, “⋯”. Funziona ancora, ma per arrivarci servono due tocchi invece di uno e, soprattutto, bisogna sapere dove cercarlo."},
+        {"h2": "Perché è un problema"},
+        {"p": "In un’app come ChatGPT, iniziare una conversazione nuova è una delle azioni più frequenti in assoluto. Quando un’azione così usata sparisce dalla vista succedono tre cose:"},
+        {"ul": ["<b>Si perde tempo</b>: ogni volta serve un passaggio in più, e su decine di chat al giorno pesa.", "<b>Si sbaglia</b>: chi non trova il pulsante continua a scrivere nella chat vecchia, mescolando argomenti diversi.", "<b>Si perde fiducia</b>: quando un gesto che facevi senza pensare smette di funzionare, l’app sembra “rotta”, anche se non lo è."]},
+        {"h2": "La regola da ricordare"},
+        {"p": "In UX vale un principio semplice: <b>l’azione che usi di più deve restare sempre a vista</b>. I menu “⋯” sono utili per le azioni rare (rinomina, archivia, elimina), non per quelle principali. Nascondere l’azione principale per avere un’interfaccia più pulita è uno scambio che quasi sempre fa perdere più di quanto fa guadagnare."},
+        {"h2": "Come l’avrei risolto"},
+        {"p": "Nel video propongo una soluzione semplice: riportare il pulsante in alto, accanto al menu. Un’icona riconoscibile, sempre nello stesso punto, raggiungibile con un tocco. Nessuna funzione nuova, solo l’azione giusta nel posto giusto."},
+        {"h2": "Cosa c’entra con il tuo sito"},
+        {"p": "Lo stesso errore capita spesso nei siti di professionisti e attività locali: il pulsante per contattarti, prenotare o chiedere un preventivo è in fondo alla pagina o dentro un menu. Se la cosa che vuoi far fare a chi visita il sito è scriverti, quel pulsante deve vedersi sempre, soprattutto da smartphone."}
+      ],
+      "servizio": {"testo": "Vuoi capire se il tuo sito nasconde l’azione principale? Ne parliamo nella consulenza gratuita.", "link": "../index.html#servizi", "etichetta": "UX / UI & interfacce"}
+    },
+    {
+      "slug": "attrito-intenzionale-ux-popup",
+      "data": "2026-12-06",
+      "tema": "UX",
+      "titolo": "Perché alcuni pop-up sono fastidiosi apposta?",
+      "descrizione": "Il pop-up dei permessi di Windows Vista era fastidioso di proposito. Si chiama attrito intenzionale: rallentare l’utente prima che faccia un errore. Quando funziona e quando fa scappare.",
+      "in_breve": "Perché a volte rallentare chi usa un’interfaccia è la scelta giusta. Si chiama attrito intenzionale: un passaggio in più, messo apposta, per evitare un errore costoso. Se però è usato nel momento sbagliato fa chiudere l’app.",
+      "copertina": {"testo": "Sei sicuro?", "stile": "yel", "nota": "Sì · No"},
+      "social": {"tipo": "reel", "id": "DgncfIhtYqd", "url": "https://www.instagram.com/reel/DgncfIhtYqd/"},
+      "corpo": [
+        {"p": "Ricordi il pop-up di Windows che ti chiedeva il permesso per quasi tutto? Si chiamava Controllo dell’account utente ed è arrivato con Windows Vista. La parte curiosa è che era <b>fastidioso di proposito</b>: nel 2008 a dirlo è stato proprio uno dei responsabili del progetto in Microsoft."},
+        {"h2": "Il motivo"},
+        {"p": "All’epoca troppe applicazioni chiedevano i permessi da amministratore anche quando non servivano. Più pop-up vedevano gli utenti, più lamentele arrivavano agli sviluppatori, che erano così spinti a sistemare i loro programmi. Il fastidio era uno strumento per cambiare un comportamento."},
+        {"h2": "Che cos’è l’attrito intenzionale"},
+        {"p": "In UX di solito si cerca di togliere passaggi. A volte però conviene aggiungerne uno: è l’<b>attrito intenzionale</b>, cioè rallentare l’utente apposta, un attimo prima che faccia qualcosa di difficile da annullare. Alcuni esempi che usi ogni giorno:"},
+        {"ul": ["scrivere il nome di un progetto per confermare che vuoi eliminarlo;", "il riepilogo dell’ordine prima di pagare;", "“Sei sicuro di voler uscire senza salvare?”."]},
+        {"h2": "Fastidio giusto e fastidio sbagliato"},
+        {"p": "La differenza sta nel momento e nella posta in gioco."},
+        {"ul": ["<b>Fastidio giusto</b>: protegge da un errore grave e appare solo quando serve. Ti salva.", "<b>Fastidio sbagliato</b>: interrompe senza motivo, chiede conferma per cose banali o compare di continuo. Ti fa chiudere l’app."]},
+        {"p": "Il rischio è lo stesso che ha avuto Windows Vista: se il pop-up compare troppo spesso, le persone smettono di leggerlo e cliccano “Sì” in automatico. A quel punto l’attrito non protegge più nessuno."},
+        {"h2": "Cosa c’entra con il tuo sito"},
+        {"p": "Pensa ai pop-up del tuo sito: newsletter, sconti, cookie. Se compaiono appena la pagina si apre, prima che la persona abbia capito chi sei, sono fastidio sbagliato. Il pop-up giusto arriva dopo, quando chi visita il sito ha già un motivo per dire sì."}
+      ],
+      "servizio": {"testo": "Pop-up, moduli e conferme: li progetto perché aiutino, non perché interrompano.", "link": "../index.html#servizi", "etichetta": "UX / UI & interfacce"}
+    },
+    {
+      "slug": "pantone-2027-aqua-splash-contrasto",
+      "data": "2026-12-05",
+      "tema": "Colore",
+      "titolo": "Pantone 2027 Aqua Splash: si può usare con il testo bianco?",
+      "descrizione": "Aqua Splash, il colore Pantone del 2027, con il testo bianco sopra non supera il contrasto minimo WCAG di 4,5:1. Come usarlo nel sito senza perdere leggibilità.",
+      "in_breve": "No: con il testo bianco sopra il contrasto resta sotto 2:1, mentre le linee guida WCAG chiedono almeno 4,5:1 per il testo normale. Usalo come sfondo con testo scuro, oppure come accento per bordi, icone e dettagli.",
+      "copertina": {"testo": "1,8:1", "stile": "aqua", "nota": "Illeggibile"},
+      "social": {"tipo": "reel", "id": "DgkCsDZzr4N", "url": "https://www.instagram.com/reel/DgkCsDZzr4N/"},
+      "correlato": {"testo": "Il carosello con la palette pronta e i codici colore", "url": "https://www.instagram.com/p/Dgsm6eKDV-u/"},
+      "corpo": [
+        {"p": "Pantone ha scelto <b>Aqua Splash</b> come colore del 2027. È fresco, luminoso, e già si vedono le prime richieste dei clienti: “Rifacciamo il sito con il colore dell’anno”. Bellissimo, ma c’è un problema che si vede solo quando ci metti sopra del testo."},
+        {"h2": "Il problema: il contrasto"},
+        {"p": "Il contrasto è il rapporto di luminosità tra il colore del testo e quello dello sfondo. Le <b>linee guida WCAG</b>, lo standard internazionale per l’accessibilità del web, chiedono almeno <b>4,5:1</b> per il testo normale. Con il testo bianco su Aqua Splash si resta intorno a <b>1,8:1</b>: per molte persone, e per tutti sotto il sole con lo smartphone in mano, è praticamente illeggibile."},
+        {"h2": "Come usarlo senza sbagliare"},
+        {"ul": ["<b>Come sfondo, con testo scuro</b>: con un nero o un blu notte sopra il contrasto supera di molto la soglia.", "<b>Come accento</b>: bordi, icone, sottolineature, piccoli dettagli che danno colore senza dover reggere il testo.", "<b>Mai sotto un testo bianco</b>: né nei pulsanti né nei titoli."]},
+        {"p": "La soluzione che propongo nel carosello è semplice: <b>base neutra, un solo accento Aqua e testo scuro sopra</b>. Nell’ultima slide trovi la palette pronta con i codici colore."},
+        {"h2": "Perché conta anche per Google"},
+        {"p": "Un testo che non si legge non è solo un problema estetico. Le persone abbandonano prima la pagina, e gli strumenti di Google come Lighthouse segnalano il contrasto insufficiente tra gli errori di accessibilità. Inoltre, per i servizi digitali venduti in Europa l’accessibilità è sempre più spesso un obbligo, non una scelta."},
+        {"h2": "Cosa c’entra con il tuo sito"},
+        {"p": "Prima di seguire una tendenza di colore, vale la pena fare una prova veloce: prendi il colore del tuo pulsante principale e quello del testo che c’è sopra, e controllali con un verificatore di contrasto. Se il risultato è sotto 4,5:1, il colore va spostato, non il testo eliminato."}
+      ],
+      "servizio": {"testo": "Colori belli e leggibili, coerenti tra sito e social: è il lavoro sull’identità visiva.", "link": "../index.html#servizi", "etichetta": "Identità & social"}
+    },
+    {
+      "slug": "spotify-wrapped-ux-condivisione",
+      "data": "2026-12-04",
+      "tema": "UX",
+      "titolo": "Perché tutti condividono lo Spotify Wrapped?",
+      "descrizione": "Lo Spotify Wrapped non è solo musica: è un esempio di UX progettata per essere condivisa. Tre trucchi che puoi usare anche nei tuoi progetti, e perché quest’anno Spotify ha tolto l’AI.",
+      "in_breve": "Perché è progettato per esserlo: parla di te, ha il formato giusto per le storie e arriva una volta l’anno, come un appuntamento. Sono tre leve UX che funzionano anche fuori da Spotify.",
+      "copertina": {"testo": "#1", "stile": "ink-yel", "nota": "Il tuo anno"},
+      "social": {"tipo": "post", "id": "DgdExWwjUDS", "url": "https://www.instagram.com/p/DgdExWwjUDS/"},
+      "correlato": {"testo": "Il reel: Spotify ha tolto l’AI dal Wrapped", "url": "https://www.instagram.com/reel/DghVyqpC4HM/"},
+      "corpo": [
+        {"p": "Ogni dicembre succede la stessa cosa: per qualche giorno le storie di Instagram si riempiono di schermate colorate con le canzoni più ascoltate dell’anno. Nessuno lo chiede, eppure quasi tutti lo condividono. Non è un caso: lo <b>Spotify Wrapped</b> è progettato per questo."},
+        {"h2": "1. Parla di te, non di Spotify"},
+        {"p": "Il protagonista del Wrapped non è l’app, sei tu: i tuoi artisti, i tuoi minuti, la tua canzone numero uno. Le persone condividono volentieri ciò che racconta qualcosa di loro. È la stessa ragione per cui funzionano i test “che tipo di… sei?”."},
+        {"h2": "2. Ha già il formato della condivisione"},
+        {"p": "Ogni schermata è verticale, si legge in un secondo e ha un pulsante per condividerla direttamente nelle storie. Non c’è niente da ritagliare o adattare: il passo tra “mi piace” e “lo pubblico” è quasi zero. <b>Meno attrito, più condivisioni.</b>"},
+        {"h2": "3. È un appuntamento, non un contenuto"},
+        {"p": "Il Wrapped arriva una volta l’anno, nello stesso periodo, e dura poco. L’attesa e la scarsità lo trasformano in un piccolo evento collettivo: lo condividi anche perché lo stanno facendo tutti."},
+        {"h2": "E l’intelligenza artificiale?"},
+        {"p": "Come racconto in un reel successivo, quest’anno Spotify ha fatto un passo indietro e ha tolto l’AI dal Wrapped, tornando a un racconto più semplice e “umano”. È un buon promemoria: la tecnologia più nuova non è sempre quella che le persone preferiscono. Conta quanto il risultato le fa sentire capite."},
+        {"h2": "Cosa c’entra con il tuo sito"},
+        {"p": "Le tre leve funzionano anche in piccolo. Un risultato personalizzato (un preventivo, un test, una scelta guidata), un formato facile da inoltrare su WhatsApp, un appuntamento ricorrente come un’offerta stagionale: sono modi concreti per far parlare di te senza chiedere ogni volta “condividi”."}
+      ],
+      "servizio": {"testo": "Contenuti e template per post e reel coerenti con il tuo sito: ne parliamo?", "link": "../index.html#servizi", "etichetta": "Identità & social"}
+    },
+    {
+      "slug": "sito-sembra-fatto-con-ai",
+      "data": "2026-12-01",
+      "tema": "Web design",
+      "titolo": "Il tuo sito sembra fatto con l’AI? 3 segnali per accorgertene",
+      "descrizione": "Titolo generico e sfumatura viola, card tutte uguali, nessuna persona vera: i 3 segnali che fanno sembrare un sito generato con l’AI, e come renderlo di nuovo umano.",
+      "in_breve": "Se ha un titolo generico con la sfumatura viola, card tutte uguali e nessuna persona vera, probabilmente sì. Per renderlo umano servono parole tue, una gerarchia chiara e foto reali di chi c’è dietro.",
+      "copertina": {"testo": "AI?", "stile": "paper", "nota": "Prima → dopo"},
+      "social": {"tipo": "reel", "id": "DgZ6r_qBDBT", "url": "https://www.instagram.com/reel/DgZ6r_qBDBT/"},
+      "corpo": [
+        {"p": "Gli strumenti di intelligenza artificiale permettono di avere un sito in pochi minuti. Il risultato però si riconosce sempre più spesso a colpo d’occhio, e quando un sito “sembra fatto con l’AI” comunica una cosa precisa: che dietro non c’è nessuno che ci abbia pensato davvero. Da graphic designer, con 15 anni di lavoro alle spalle e oggi in UX/UI, vedo ogni giorno gli stessi tre segnali."},
+        {"h2": "1. Titolo generico e sfumatura viola"},
+        {"p": "“Trasforma il tuo business con soluzioni innovative”, su uno sfondo sfumato dal viola al blu. Potrebbe essere il sito di chiunque. Il titolo della prima schermata dovrebbe dire in cinque secondi <b>cosa fai, per chi e dove</b>: “Commercialista a Barletta per partite IVA e piccole imprese” vale più di qualsiasi slogan."},
+        {"h2": "2. Card fotocopia, tutte uguali"},
+        {"p": "Tre o sei riquadri identici, ognuno con un’icona, un titoletto e due righe di testo. Quando tutto ha lo stesso peso, niente è importante. Un sito pensato da una persona ha una <b>gerarchia</b>: il servizio principale in evidenza, gli altri a seguire, un percorso chiaro verso il contatto."},
+        {"h2": "3. Zero persone vere e il font di sempre"},
+        {"p": "Foto di stock, illustrazioni generate, nessun volto. E lo stesso carattere tipografico che si vede ovunque. Le persone scelgono altre persone: una foto vera tua, del tuo studio o del tuo lavoro vale più di qualsiasi immagine perfetta. E un carattere scelto con criterio rende il sito riconoscibile."},
+        {"h2": "Come renderlo di nuovo umano"},
+        {"ul": ["Riscrivi il titolo con le tue parole, rispondendo a “cosa fai, per chi, dove”.", "Scegli un servizio principale e dagli più spazio degli altri.", "Sostituisci almeno le immagini della prima schermata con foto reali.", "Aggiungi un dettaglio solo tuo: un caso concreto, un numero, una frase che diresti a un cliente."]},
+        {"p": "Nel video mostro il prima → dopo di un sito rifatto proprio così. L’AI resta uno strumento utile per partire più velocemente: il problema nasce quando diventa anche l’ultimo passaggio."}
+      ],
+      "servizio": {"testo": "Un sito che parla come parli tu, progettato da una persona: è da qui che parto.", "link": "../index.html#servizi", "etichetta": "Siti web & landing"}
+    }
+  ]
+}

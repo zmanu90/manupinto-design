@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perché tutti condividono lo Spotify Wrapped? | Appunti di manupinto.design</title>
+<meta name="description" content="Lo Spotify Wrapped non è solo musica: è un esempio di UX progettata per essere condivisa. Tre trucchi che puoi usare anche nei tuoi progetti, e perché quest’anno Spotify ha tolto l’AI.">
+<link rel="canonical" href="https://manupinto.design/appunti/spotify-wrapped-ux-condivisione.html">
+<meta property="og:title" content="Perché tutti condividono lo Spotify Wrapped? | Appunti di manupinto.design">
+<meta property="og:description" content="Lo Spotify Wrapped non è solo musica: è un esempio di UX progettata per essere condivisa. Tre trucchi che puoi usare anche nei tuoi progetti, e perché quest’anno Spotify ha tolto l’AI.">
+<meta property="og:url" content="https://manupinto.design/appunti/spotify-wrapped-ux-condivisione.html">
+<meta property="og:locale" content="it_IT">
+<meta name="theme-color" content="#0E0E10">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Perché tutti condividono lo Spotify Wrapped?", "description": "Lo Spotify Wrapped non è solo musica: è un esempio di UX progettata per essere condivisa. Tre trucchi che puoi usare anche nei tuoi progetti, e perché quest’anno Spotify ha tolto l’AI.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "it-IT", "mainEntityOfPage": "https://manupinto.design/appunti/spotify-wrapped-ux-condivisione.html", "url": "https://manupinto.design/appunti/spotify-wrapped-ux-condivisione.html", "author": {"@type": "Person", "name": "Emanuele Pinto", "url": "https://manupinto.design/chi-sono.html", "jobTitle": "Web & Interaction Designer"}, "publisher": {"@type": "Organization", "name": "manupinto.design", "url": "https://manupinto.design/"}, "about": "UX", "isBasedOn": "https://www.instagram.com/p/DgdExWwjUDS/", "abstract": "Perché è progettato per esserlo: parla di te, ha il formato giusto per le storie e arriva una volta l’anno, come un appuntamento. Sono tre leve UX che funzionano anche fuori da Spotify."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://manupinto.design/"}, {"@type": "ListItem", "position": 2, "name": "Appunti", "item": "https://manupinto.design/appunti/"}, {"@type": "ListItem", "position": 3, "name": "Perché tutti condividono lo Spotify Wrapped?", "item": "https://manupinto.design/appunti/spotify-wrapped-ux-condivisione.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/cinetica.css">
+<link rel="stylesheet" href="../css/pagine.css">
+<script>
+  // prima del disegno: stesse preferenze della home (animazioni attive salvo scelta diversa del visitatore)
+  (function(){ var d = document.documentElement, p = {};
+    try { p = JSON.parse(localStorage.getItem('cin-prefs') || '{}'); } catch(e){}
+    d.classList.add('js', 'inner');
+    var still = p.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.classList.add(still ? 'calm' : 'anim');
+    if (!still && window.CSS && CSS.supports('animation-timeline: view()')) d.classList.add('sda');
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) d.classList.add('fine');
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="top">
+  <a class="logo glass" href="../index.html" aria-label="manupinto.design, torna alla home"><b>manupinto</b><i>.</i>design</a>
+  <nav class="nav glass" aria-label="Principale">
+    <a href="../index.html#lavori">Lavori</a><a href="../chi-sono.html">Chi sono</a><a href="../index.html#servizi">Servizi</a><a href="../appunti/index.html" aria-current="page">Appunti</a><a href="../index.html#metodo">Metodo</a><a href="../index.html#faq">FAQ</a>
+    <a class="nav-cta" href="#contatti">Parliamo <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<!-- da telefono: barra in basso, a portata di pollice -->
+<div class="dock glass">
+  <button class="dock-menu" type="button" aria-expanded="false" aria-controls="sheet"><span class="dock-ico" aria-hidden="true"><i></i><i></i></span><span class="dock-lbl">Menu</span></button>
+  <a class="dock-cta" href="#contatti">Parliamo <span aria-hidden="true">↗</span></a>
+</div>
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Menu">
+    <a href="../index.html"><small>00</small>Home</a><a href="../index.html#lavori"><small>01</small>Lavori</a><a href="../chi-sono.html"><small>02</small>Chi sono</a><a href="../index.html#servizi"><small>03</small>Servizi</a><a href="../appunti/index.html"><small>04</small>Appunti</a><a href="../index.html#metodo"><small>05</small>Metodo</a><a href="../index.html#faq"><small>06</small>FAQ</a>
+  </nav>
+  <p class="sheet-foot"><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a><a href="tel:+393394808480">339 480 8480</a></p>
+</div>
+
+<main id="main">
+<section class="pg-hero ap-hero dark wrap" data-head="dark" aria-labelledby="h1">
+  <a class="back" href="index.html">← Tutti gli appunti</a>
+  <div class="sec-row"><p class="lbl">Appunti · UX</p><p class="lbl"><time datetime="2026-12-04">4 dicembre 2026</time> · 2 min di lettura</p></div>
+  <h1 class="ap-h1 rv" id="h1">Perché tutti condividono lo Spotify Wrapped?</h1>
+  <div class="ap-brief rv"><p class="lbl"><i class="sq ink" aria-hidden="true"></i>In breve</p><p>Perché è progettato per esserlo: parla di te, ha il formato giusto per le storie e arriva una volta l’anno, come un appuntamento. Sono tre leve UX che funzionano anche fuori da Spotify.</p></div>
+</section>
+
+<div class="paper" data-head="light">
+<section class="pg-sec wrap ap-body" aria-label="L’appunto completo">
+  <aside class="ap-media">
+    <div class="ap-video" data-src="https://www.instagram.com/p/DgdExWwjUDS/embed/" data-title="Perché tutti condividono lo Spotify Wrapped? — Carosello su Instagram">
+      <button class="ap-vbtn" type="button" aria-label="Guarda il carosello qui (si carica da Instagram)">
+        <span class="ap-cover s-ink-yel" aria-hidden="true"><span class="ap-k"><i class="ap-tri"></i>Carosello</span><b class="ap-big f-big">#1</b><span class="ap-note">Il tuo anno</span></span>
+        <span class="ap-pl"><span class="ap-plb" aria-hidden="true"></span>Guarda il carosello</span>
+      </button>
+    </div>
+    <p class="ap-vnote">Il contenuto si carica da Instagram solo quando premi play: prima, nessun cookie di terze parti.</p>
+    <p class="ap-links"><a href="https://www.instagram.com/p/DgdExWwjUDS/" target="_blank" rel="noopener">Apri su Instagram <span aria-hidden="true">↗</span></a><a class="ap-rel" href="https://www.instagram.com/reel/DghVyqpC4HM/" target="_blank" rel="noopener">Il reel: Spotify ha tolto l’AI dal Wrapped <span aria-hidden="true">↗</span></a></p>
+  </aside>
+  <article class="ap-prose">
+    <p>Ogni dicembre succede la stessa cosa: per qualche giorno le storie di Instagram si riempiono di schermate colorate con le canzoni più ascoltate dell’anno. Nessuno lo chiede, eppure quasi tutti lo condividono. Non è un caso: lo <b>Spotify Wrapped</b> è progettato per questo.</p>
+    <h2>1. Parla di te, non di Spotify</h2>
+    <p>Il protagonista del Wrapped non è l’app, sei tu: i tuoi artisti, i tuoi minuti, la tua canzone numero uno. Le persone condividono volentieri ciò che racconta qualcosa di loro. È la stessa ragione per cui funzionano i test “che tipo di… sei?”.</p>
+    <h2>2. Ha già il formato della condivisione</h2>
+    <p>Ogni schermata è verticale, si legge in un secondo e ha un pulsante per condividerla direttamente nelle storie. Non c’è niente da ritagliare o adattare: il passo tra “mi piace” e “lo pubblico” è quasi zero. <b>Meno attrito, più condivisioni.</b></p>
+    <h2>3. È un appuntamento, non un contenuto</h2>
+    <p>Il Wrapped arriva una volta l’anno, nello stesso periodo, e dura poco. L’attesa e la scarsità lo trasformano in un piccolo evento collettivo: lo condividi anche perché lo stanno facendo tutti.</p>
+    <h2>E l’intelligenza artificiale?</h2>
+    <p>Come racconto in un reel successivo, quest’anno Spotify ha fatto un passo indietro e ha tolto l’AI dal Wrapped, tornando a un racconto più semplice e “umano”. È un buon promemoria: la tecnologia più nuova non è sempre quella che le persone preferiscono. Conta quanto il risultato le fa sentire capite.</p>
+    <h2>Cosa c’entra con il tuo sito</h2>
+    <p>Le tre leve funzionano anche in piccolo. Un risultato personalizzato (un preventivo, un test, una scelta guidata), un formato facile da inoltrare su WhatsApp, un appuntamento ricorrente come un’offerta stagionale: sono modi concreti per far parlare di te senza chiedere ogni volta “condividi”.</p>
+    <aside class="ap-svc">
+      <p class="lbl"><i class="sq" aria-hidden="true"></i>Il servizio collegato · Identità &amp; social</p>
+      <p class="ap-svc-t">Contenuti e template per post e reel coerenti con il tuo sito: ne parliamo?</p>
+      <p class="ap-svc-cta"><a class="btn btn-ink" href="https://calendar.app.google/WmxuKRf2szPX972Y8" target="_blank" rel="noopener">Prenota la consulenza gratuita</a><a class="btn btn-line" href="../index.html#servizi">Vedi i servizi</a></p>
+    </aside>
+  </article>
+</section>
+
+<section class="pg-sec wrap ap-more" aria-labelledby="h-more">
+  <div class="sec-row"><p class="lbl">Continua a leggere</p><a class="lbl ap-all" href="index.html">Tutti gli appunti →</a></div>
+  <h2 class="h2 rv" id="h-more">Altri <em>appunti</em>.</h2>
+  <div class="ap-grid ap-grid-2">
+    <article class="ap-card rv"><a href="chatgpt-pulsante-nuova-chat.html"><div class="ap-cover s-ink" aria-hidden="true"><span class="ap-k"><i class="ap-tri"></i>Reel</span><b class="ap-big f-big">⋯</b><span class="ap-note">Dov’è?</span></div><p class="ap-meta"><span>UX</span><time datetime="2026-12-09">9 dicembre 2026</time></p><h3>Dov’è finito il pulsante “Nuova chat” di ChatGPT?</h3><p class="ap-ex">Nel nuovo design dell’app è stato spostato dentro il menu “⋯”. È un errore UX classico: l’azione che si usa più spesso dovrebbe restare sempre visibile, a un tocco di distanza.</p><span class="ap-go">Leggi l’appunto <b aria-hidden="true">→</b></span></a></article><article class="ap-card rv"><a href="attrito-intenzionale-ux-popup.html"><div class="ap-cover s-yel" aria-hidden="true"><span class="ap-k"><i class="ap-tri"></i>Reel</span><b class="ap-big f-long">Sei sicuro?</b><span class="ap-note">Sì · No</span></div><p class="ap-meta"><span>UX</span><time datetime="2026-12-06">6 dicembre 2026</time></p><h3>Perché alcuni pop-up sono fastidiosi apposta?</h3><p class="ap-ex">Perché a volte rallentare chi usa un’interfaccia è la scelta giusta. Si chiama attrito intenzionale: un passaggio in più, messo apposta, per evitare un errore costoso. Se però è usato nel momento sbagliato fa chiudere l’app.</p><span class="ap-go">Leggi l’appunto <b aria-hidden="true">→</b></span></a></article>
+  </div>
+</section>
+</div>
+
+<section class="contact dark wrap" id="contatti" data-head="dark" aria-labelledby="h-ct">
+  <p class="lbl">Hai un progetto in mente?</p>
+  <h2 class="h2 rv ct-h" id="h-ct"><span class="ln"><span>Vuoi un sito che funzioni</span></span><span class="ln"><span><em>così bene</em>?</span></span></h2>
+  <p class="ct-p">30 minuti di consulenza gratuita: analizzo il tuo sito e ti dico cosa migliorare.</p>
+  <p class="ct-mail"><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a> · <a href="tel:+393394808480">339 480 8480</a></p>
+  <div class="ct-cta">
+    <a class="btn btn-y" href="https://calendar.app.google/WmxuKRf2szPX972Y8" target="_blank" rel="noopener">Prenota la call gratuita</a>
+    <a class="btn btn-line" href="https://wa.me/393394808480?text=Ciao%20Emanuele%2C%20ho%20letto%20un%20tuo%20appunto%20e%20vorrei%20qualche%20informazione." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><p class="lbl">Mappa</p><ul><li><a href="../index.html#lavori">Lavori</a></li><li><a href="../chi-sono.html">Chi sono</a></li><li><a href="../index.html#servizi">Servizi</a></li><li><a href="../appunti/index.html">Appunti</a></li><li><a href="../index.html#metodo">Metodo</a></li><li><a href="../index.html#faq">FAQ</a></li></ul></div>
+    <div><p class="lbl">Altrove</p><ul><li><a href="https://www.instagram.com/manupinto.design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/share/152quR2n3u8/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@manupinto.design" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.linkedin.com/in/emanuele-pinto-318668a2/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    <div><p class="lbl">Studio</p><ul><li>Barletta (BT), Puglia</li><li><a href="mailto:emanueleimmagina@gmail.com">emanueleimmagina@gmail.com</a></li><li><a href="tel:+393394808480">+39 339 480 8480</a></li></ul></div>
+    <div><p class="lbl">Preferenze</p><ul><li><button class="pref" type="button" aria-pressed="false">Animazioni: <b>attive</b></button></li><li><a href="../privacy.html">Privacy</a> · <a href="../cookie.html">Cookie</a></li></ul></div>
+  </div>
+  <p class="foot-logo wrap" aria-hidden="true"><b>manupinto</b><i>.</i>design</p>
+  <div class="wrap foot-bar"><span>© 2026 manupinto.design</span><span>Progettato e sviluppato a Barletta</span><a href="#main">Torna su ↑</a></div>
+</footer>
+<script src="../js/cinetica.js" defer></script>
+</body>
+</html>

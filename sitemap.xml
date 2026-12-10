@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://manupinto.design/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
-  <url><loc>https://manupinto.design/chi-sono.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
-  <url><loc>https://manupinto.design/casi/vincenzo-daloiso.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
-  <url><loc>https://manupinto.design/casi/pape-coffee-lab.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
-  <url><loc>https://manupinto.design/casi/tipografia-moretti.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://manupinto.design/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
+  <url><loc>https://manupinto.design/chi-sono.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://manupinto.design/casi/vincenzo-daloiso.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://manupinto.design/casi/pape-coffee-lab.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://manupinto.design/casi/tipografia-moretti.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://manupinto.design/appunti/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://manupinto.design/appunti/chatgpt-pulsante-nuova-chat.html</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://manupinto.design/appunti/attrito-intenzionale-ux-popup.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://manupinto.design/appunti/pantone-2027-aqua-splash-contrasto.html</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://manupinto.design/appunti/spotify-wrapped-ux-condivisione.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://manupinto.design/appunti/sito-sembra-fatto-con-ai.html</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
 </urlset>

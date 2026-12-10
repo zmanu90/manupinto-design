@@ -120,7 +120,7 @@ html.js.anim .rv.in{opacity:1;transform:none}
   .stage{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
   .hero-foot{grid-template-columns:1fr}
   .hint{display:none}
-  .hero-meta .lbl:last-child{display:none}
+  .hero-meta .lbl:not(:first-child){display:none}
 }
 
 /* entrata del titolo: ogni lettera sale e si allarga (da 62% a piena larghezza) */
@@ -138,9 +138,9 @@ html.anim .hint i{animation:hint 1.6s ease-in-out infinite}
 @keyframes outL{to{transform:translateX(-14vw)}}
 @keyframes outR{to{transform:translateX(14vw)}}
 @keyframes fadeOut{to{opacity:0;transform:translateY(-24px)}}
-html.sda .hero{height:210svh;view-timeline:--hero}
+html.sda .hero{height:165svh;view-timeline:--hero}
 html.sda .stage{position:sticky;top:0;height:100svh;min-height:0}
-html.sda .kdot{animation:dotIn .7s cubic-bezier(.3,1.6,.5,1) 1.05s both, grow linear both;animation-timeline:auto, --hero;animation-range:normal, contain 14% contain 78%}
+html.sda .kdot{animation:dotIn .7s cubic-bezier(.3,1.6,.5,1) 1.05s both, grow linear both;animation-timeline:auto, --hero;animation-range:normal, contain 8% contain 100%}
 html.sda .kl:nth-child(odd){animation:outL linear both;animation-timeline:--hero;animation-range:contain 0% contain 70%}
 html.sda .kl:nth-child(even){animation:outR linear both;animation-timeline:--hero;animation-range:contain 0% contain 70%}
 html.sda .hero-foot,html.sda .hero-meta{animation:fadeUp 1s var(--ease) .9s both, fadeOut linear both;animation-timeline:auto, --hero;animation-range:normal, contain 0% contain 22%}
@@ -148,7 +148,7 @@ html.sda .hero-foot,html.sda .hero-meta{animation:fadeUp 1s var(--ease) .9s both
 /* =========================================================
    MANIFESTO (giallo)
    ========================================================= */
-.mani{background:var(--yel);color:var(--ink);padding:clamp(90px, 16vh, 180px) 0}
+.mani{background:var(--yel);color:var(--ink);padding:clamp(48px, 8vh, 90px) 0 clamp(90px, 16vh, 180px)}
 .mani .lbl{margin-bottom:32px}
 .mani-t{font:800 clamp(1.9rem, 5vw, 4.8rem)/1.04 var(--font);font-stretch:96%;text-transform:uppercase;letter-spacing:-.015em;max-width:22ch;text-wrap:pretty}
 .mani-t b{font-weight:900;background:var(--ink);color:var(--yel);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -156,7 +156,7 @@ html.sda .hero-foot,html.sda .hero-meta{animation:fadeUp 1s var(--ease) .9s both
 html.js.anim .mani-t .w{opacity:.16;transition:opacity .5s}
 html.js.anim .mani-t.in .w{opacity:1;transition-delay:calc(var(--i) * 45ms)}
 @keyframes wOn{to{opacity:1}}
-html.sda .mani-t .w{transition:none;animation:wOn linear both;animation-timeline:view();animation-range:cover 18% cover 42%}
+html.sda .mani-t .w{transition:none;animation:wOn linear both;animation-timeline:view();animation-range:cover 4% cover 30%}
 
 /* =========================================================
    LAVORI
@@ -446,3 +446,58 @@ html.fine .big a:hover i{transform:rotate(45deg)}
 /* animazioni ridotte: tutto fermo e leggibile */
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.001s !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
 html.calm .rv{opacity:1 !important;transform:none !important}
+
+/* =========================================================
+   APPUNTI — card con copertina tipografica (home, elenco, articoli)
+   ========================================================= */
+.notes{background:var(--paper);padding:clamp(90px, 14vh, 160px) 0;overflow-x:clip}
+.notes-head{display:grid;gap:22px;margin-bottom:clamp(36px, 5vw, 64px)}
+.notes-head .sec-head{margin:0}
+.notes-p{max-width:34ch;color:var(--gray);font-size:1.05rem}
+@media (min-width:900px){ .notes-head{grid-template-columns:1fr auto;align-items:end} }
+.notes-foot{margin-top:clamp(28px, 4vw, 48px)}
+
+.ap-grid{display:grid;gap:18px}
+/* in home: da telefono si sfoglia di lato, da computer tre colonne */
+.ap-grid-home{grid-auto-flow:column;grid-auto-columns:min(80vw, 330px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding:0 var(--gut) 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.ap-grid-home::-webkit-scrollbar{display:none}
+.ap-grid-home > *{scroll-snap-align:start}
+@media (min-width:900px){
+  .ap-grid-home{grid-auto-flow:row;grid-template-columns:repeat(3, 1fr);overflow:visible;max-width:calc(1320px + 2 * var(--gut));margin-inline:auto;padding-bottom:0}
+}
+.ap-grid-all{grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr));gap:clamp(18px, 2vw, 28px)}
+.ap-grid-2{grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr));gap:clamp(18px, 2vw, 28px)}
+@media (min-width:900px){ .ap-grid-2{grid-template-columns:1fr 1fr} }
+
+.ap-card > a{display:flex;flex-direction:column;gap:12px;height:100%;padding:10px 10px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+html.fine .ap-card > a:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(14,14,16,.35);border-color:transparent}
+.ap-card h2,.ap-card h3{margin:0 8px;font:800 clamp(1.2rem, 1.7vw, 1.45rem)/1.12 var(--font);font-stretch:104%;letter-spacing:-.01em;text-wrap:balance}
+.ap-meta{display:flex;justify-content:space-between;gap:10px;margin:6px 8px 0;font:600 .7rem/1.3 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.ap-meta span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;background:var(--yel);vertical-align:1px}
+.ap-ex{margin:0 8px;color:var(--gray);font-size:.95rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ap-go{margin:auto 8px 0;padding-top:6px;font:700 .9rem/1 var(--font);display:flex;align-items:center;gap:8px}
+.ap-go b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--yel);transition:transform .4s var(--ease),background .3s}
+html.fine .ap-card > a:hover .ap-go b{transform:translateX(4px);background:var(--yel);color:var(--ink)}
+
+/* copertina: il concetto del reel in una parola, nei colori del sito */
+.ap-cover{position:relative;display:grid;grid-template-rows:auto 1fr auto;aspect-ratio:5/4;padding:16px 18px;border-radius:14px;overflow:hidden;container-type:inline-size;background:var(--ink);color:var(--paper)}
+.ap-k{justify-self:start;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:rgba(241,239,234,.12);font:600 .66rem/1 var(--font);letter-spacing:.14em;text-transform:uppercase}
+.ap-tri{width:0;height:0;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.ap-big{align-self:center;font:900 30cqi/.9 var(--font);font-stretch:125%;letter-spacing:-.03em;white-space:nowrap;transition:font-weight .6s var(--ease),letter-spacing .6s var(--ease)}
+.ap-big.f-mid{font-size:22cqi}
+.ap-big.f-long{font-size:14.5cqi;font-stretch:110%}
+.ap-note{justify-self:end;font:600 .72rem/1 var(--font);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+html.fine .ap-card > a:hover .ap-big{font-weight:300;letter-spacing:.01em}
+.ap-cover.s-ink .ap-big{color:var(--paper)}
+.ap-cover.s-ink::after{content:"";position:absolute;right:18px;top:18px;width:12px;height:12px;background:var(--yel)}
+.ap-cover.s-ink-yel .ap-big{color:var(--yel)}
+.ap-cover.s-yel{background:var(--yel);color:var(--ink)}
+.ap-cover.s-yel .ap-k{background:rgba(14,14,16,.1)}
+.ap-cover.s-aqua{background:#7ED8D2;color:var(--ink)}
+.ap-cover.s-aqua .ap-k{background:rgba(14,14,16,.1)}
+.ap-cover.s-aqua .ap-big{color:#fff;text-shadow:0 0 0 #fff;position:relative}
+.ap-cover.s-aqua .ap-big::after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:.07em;background:var(--ink);transform:rotate(-4deg)}
+.ap-cover.s-paper{background:var(--paper2);color:var(--ink)}
+.ap-cover.s-paper .ap-k{background:rgba(14,14,16,.08)}
+.ap-cover.s-paper .ap-big{background:linear-gradient(100deg,#7B3FE4,#3C7BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (min-width:900px){ .ap-grid-all{grid-template-columns:repeat(3, 1fr)} }

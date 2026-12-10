@@ -142,4 +142,15 @@ if (pref){
     location.reload();
   });
 }
+
+// ---------- appunti: il video di Instagram si carica solo quando premi play (niente cookie prima) ----------
+$$('.ap-video').forEach(v => {
+  const b = $('.ap-vbtn', v); if (!b) return;
+  b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = v.dataset.src; f.title = v.dataset.title || 'Video da Instagram';
+    f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media; picture-in-picture; clipboard-write'; f.allowFullscreen = true;
+    b.replaceWith(f); f.focus?.();
+  });
+});
 })();
