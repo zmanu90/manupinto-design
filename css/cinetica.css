@@ -106,7 +106,11 @@ html.js.anim .rv.in{opacity:1;transform:none}
 .kl:nth-child(3){text-align:right}
 .kw{display:inline}
 .ch{display:inline-block;transition:font-weight .45s var(--ease)}
-.kdot{display:inline-block;position:relative;z-index:3;width:.2em;height:.2em;margin-left:.05em;background:var(--yel);transform-origin:50% 50%}
+.kdot{display:inline-block;position:relative;z-index:3;width:.2em;height:.2em;margin-left:.05em;transform-origin:50% 50%}
+/* il quadratino a riposo lo disegna l'interruttore (.ksw); questo strato giallo prende il suo posto quando si scorre e il punto cresce */
+.kdot::before{content:"";position:absolute;inset:0;background:var(--yel);opacity:0}
+@keyframes bgOn{to{opacity:1}}
+html.sda .kdot::before{animation:bgOn linear both;animation-timeline:--hero;animation-range:contain 0% contain 6%}
 .kl-end{position:relative;z-index:3}
 @media (max-width:899px){ .kh{--k:7.05;--st:78%;line-height:.88} .kl:nth-child(3){text-align:left;padding-left:12%} }
 @media (max-width:899px) and (orientation:landscape){ .kh{--k:9.6;--st:110%} }
@@ -122,6 +126,27 @@ html.js.anim .rv.in{opacity:1;transform:none}
   .hint{display:none}
   .hero-meta .lbl:not(:first-child){display:none}
 }
+
+/* il quadratino giallo diventa un interruttore: si apre grigio (spento), scatta su giallo (acceso), poi torna quadratino — all'infinito */
+.ksw{--pw:104px;--ph:58px;--in:6px;position:absolute;left:0;bottom:0;width:100%;height:100%;background:var(--yel);pointer-events:none}
+.ksw::after{content:"";position:absolute;left:var(--in);top:var(--in);width:calc(var(--ph) - 2 * var(--in));height:calc(var(--ph) - 2 * var(--in));border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(14,14,16,.22);transform:scale(0);opacity:0}
+@media (max-width:899px){ .ksw{--pw:70px;--ph:40px;--in:4px} }
+@keyframes sw{
+  0%,14%{width:100%;height:100%;border-radius:0;background:var(--yel);box-shadow:none}
+  24%,36%{width:var(--pw);height:var(--ph);border-radius:999px;background:#D7D4CD;box-shadow:inset 0 1px 3px rgba(14,14,16,.12)}
+  46%,80%{width:var(--pw);height:var(--ph);border-radius:999px;background:var(--yel);box-shadow:inset 0 1px 3px rgba(14,14,16,.08)}
+  92%,100%{width:100%;height:100%;border-radius:0;background:var(--yel);box-shadow:none}
+}
+@keyframes knob{
+  0%,16%{transform:scale(0);opacity:0}
+  25%,36%{transform:scale(1);opacity:1}
+  46%,78%{transform:translateX(calc(var(--pw) - var(--ph))) scale(1);opacity:1}
+  86%,100%{transform:translateX(calc(var(--pw) - var(--ph))) scale(0);opacity:0}
+}
+@keyframes kbOut{to{opacity:0;visibility:hidden}}
+html.anim .ksw{animation:sw 6.5s var(--ease) 2.2s infinite both}
+html.anim .ksw::after{animation:knob 6.5s var(--ease) 2.2s infinite both}
+html.sda .ksw{animation:sw 6.5s var(--ease) 2.2s infinite both, kbOut linear both;animation-timeline:auto, --hero;animation-range:normal, contain 0% contain 6%}
 
 /* entrata del titolo: ogni lettera sale e si allarga (da 62% a piena larghezza) */
 @keyframes chIn{from{opacity:0;transform:translateY(.55em);font-stretch:62%}}
